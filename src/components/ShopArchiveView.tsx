@@ -140,16 +140,16 @@ export const ShopArchiveView: React.FC<ShopArchiveViewProps> = ({
   const filterSidebarContent = (
     <div className="space-y-6">
       {/* Sidebar Header & Reset */}
-      <div className="flex items-center justify-between pb-3 border-b border-[#E5E8EE]">
-        <div className="flex items-center gap-2 text-sm font-bold text-[#0B1F3A]">
-          <Filter className="w-4 h-4 text-[#8F6714]" />
+      <div className="flex items-center justify-between pb-3 border-b border-[#E8DEC9]">
+        <div className="flex items-center gap-2 text-sm font-bold text-[#1E265C]">
+          <Filter className="w-4 h-4 text-[#9A6A00]" />
           <span>فیلترهای محصولات</span>
         </div>
         {hasActiveFilters && (
           <button
             type="button"
             onClick={resetFilters}
-            className="text-xs font-medium text-[#8F6714] hover:text-[#8F6714] inline-flex items-center gap-1 cursor-pointer"
+            className="text-xs font-medium text-[#9A6A00] hover:text-[#9A6A00] inline-flex items-center gap-1 cursor-pointer"
           >
             <RotateCcw className="w-3 h-3" />
             <span>حذف همه</span>
@@ -170,13 +170,13 @@ export const ShopArchiveView: React.FC<ShopArchiveViewProps> = ({
             value={searchQuery}
             onChange={(e) => onSearchQueryChange(e.target.value)}
             placeholder="نام سنگ، مدل یا کالکشن..."
-            className="w-full h-10 pr-9 pl-3 rounded-xl bg-white border border-[#E5E8EE] text-xs sm:text-sm text-[#0B1F3A] placeholder:text-zinc-400 focus:outline-none focus:border-[#C9A14A]"
+            className="w-full h-10 pr-9 pl-3 rounded-xl bg-white border border-[#E8DEC9] text-xs sm:text-sm text-[#1E265C] placeholder:text-zinc-400 focus:outline-none focus:border-[#FDB913]"
           />
         </div>
       </div>
 
       {/* Filter 2: Categories */}
-      <div className="space-y-2.5 pt-2 border-t border-[#E5E8EE]">
+      <div className="space-y-2.5 pt-2 border-t border-[#E8DEC9]">
         <p className="text-xs font-bold text-zinc-800">دسته‌بندی</p>
         <div className="space-y-1">
           {CATEGORY_ITEMS.map((cat) => {
@@ -189,14 +189,14 @@ export const ShopArchiveView: React.FC<ShopArchiveViewProps> = ({
                 onClick={() => onCategoryChange(cat.id as ProductCategory | 'all')}
                 className={`w-full min-h-[38px] px-3 py-1.5 rounded-xl text-xs flex items-center justify-between transition-colors cursor-pointer ${
                   active
-                    ? 'bg-[#0B1F3A] text-white font-semibold'
-                    : 'bg-white border border-[#E5E8EE] text-zinc-700 hover:border-[#C9A14A]'
+                    ? 'bg-[#1E265C] text-white font-semibold'
+                    : 'bg-white border border-[#E8DEC9] text-zinc-700 hover:border-[#FDB913]'
                 }`}
               >
                 <span>{cat.label}</span>
                 <span
                   className={`tabular-nums text-[11px] ${
-                    active ? 'text-[#E2C275]' : 'text-zinc-400'
+                    active ? 'text-[#FDB913]' : 'text-zinc-400'
                   }`}
                 >
                   {toPersianDigits(count)}
@@ -208,7 +208,7 @@ export const ShopArchiveView: React.FC<ShopArchiveViewProps> = ({
       </div>
 
       {/* Filter 3: Collection / Stone Line Checkboxes */}
-      <div className="space-y-2.5 pt-2 border-t border-[#E5E8EE]">
+      <div className="space-y-2.5 pt-2 border-t border-[#E8DEC9]">
         <p className="text-xs font-bold text-zinc-800">کالکشن و خط تولید</p>
         <div className="space-y-2 max-h-[220px] overflow-y-auto pl-1">
           {brandsWithCount.map(({ brand, count }) => {
@@ -223,9 +223,9 @@ export const ShopArchiveView: React.FC<ShopArchiveViewProps> = ({
                     type="checkbox"
                     checked={checked}
                     onChange={() => toggleBrand(brand)}
-                    className="w-4 h-4 rounded accent-[#C9A14A] cursor-pointer"
+                    className="w-4 h-4 rounded accent-[#FDB913] cursor-pointer"
                   />
-                  <span className={checked ? 'font-semibold text-[#0B1F3A]' : ''}>{brand}</span>
+                  <span className={checked ? 'font-semibold text-[#1E265C]' : ''}>{brand}</span>
                 </span>
                 <span className="text-[11px] text-zinc-400 tabular-nums">
                   ({toPersianDigits(count)})
@@ -237,7 +237,7 @@ export const ShopArchiveView: React.FC<ShopArchiveViewProps> = ({
       </div>
 
       {/* Filter 4: Price Range */}
-      <div className="space-y-2.5 pt-2 border-t border-[#E5E8EE]">
+      <div className="space-y-2.5 pt-2 border-t border-[#E8DEC9]">
         <p className="text-xs font-bold text-zinc-800">محدوده قیمت</p>
         <div className="space-y-1.5">
           {PRICE_RANGES.map((range) => {
@@ -249,12 +249,12 @@ export const ShopArchiveView: React.FC<ShopArchiveViewProps> = ({
                 onClick={() => setPriceRange(range.id)}
                 className={`w-full min-h-[36px] px-3 py-1.5 rounded-xl text-xs text-right flex items-center justify-between transition-colors cursor-pointer ${
                   active
-                    ? 'bg-[#F8F1DE] border border-[#C9A14A] text-[#8F6714] font-semibold'
-                    : 'bg-white border border-[#E5E8EE] text-zinc-700 hover:border-[#C9A14A]'
+                    ? 'bg-[#F8F1DE] border border-[#FDB913] text-[#9A6A00] font-semibold'
+                    : 'bg-white border border-[#E8DEC9] text-zinc-700 hover:border-[#FDB913]'
                 }`}
               >
                 <span>{range.label}</span>
-                {active && <Check className="w-3.5 h-3.5 text-[#8F6714]" />}
+                {active && <Check className="w-3.5 h-3.5 text-[#9A6A00]" />}
               </button>
             );
           })}
@@ -262,21 +262,21 @@ export const ShopArchiveView: React.FC<ShopArchiveViewProps> = ({
       </div>
 
       {/* Filter 5: In-Stock Toggle */}
-      <div className="pt-2 border-t border-[#E5E8EE]">
+      <div className="pt-2 border-t border-[#E8DEC9]">
         <button
           type="button"
           onClick={() => setOnlyInStock((v) => !v)}
           aria-pressed={onlyInStock}
           className={`w-full min-h-[42px] px-3.5 rounded-xl border text-xs font-medium flex items-center justify-between transition-colors cursor-pointer ${
             onlyInStock
-              ? 'bg-[#F8F1DE] border-[#C9A14A] text-[#8F6714] font-semibold'
-              : 'bg-white border-[#E5E8EE] text-zinc-700 hover:border-[#C9A14A]'
+              ? 'bg-[#F8F1DE] border-[#FDB913] text-[#9A6A00] font-semibold'
+              : 'bg-white border-[#E8DEC9] text-zinc-700 hover:border-[#FDB913]'
           }`}
         >
           <span>فقط کالاهای موجود در انبار</span>
           <span
             className={`w-5 h-5 rounded-md flex items-center justify-center ${
-              onlyInStock ? 'bg-[#C9A14A] text-white' : 'bg-[#E6ECF5] text-zinc-400'
+              onlyInStock ? 'bg-[#FDB913] text-[#1E265C]' : 'bg-[#F2E6CD] text-zinc-400'
             }`}
           >
             <Check className="w-3.5 h-3.5" />
@@ -289,8 +289,8 @@ export const ShopArchiveView: React.FC<ShopArchiveViewProps> = ({
   return (
     <div className="max-w-7xl mx-auto px-4 md:px-6 py-6 md:py-10 space-y-6">
       {/* Minimal Page Title (without subtitle; count hidden on mobile and shown on desktop) */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#E5E8EE] pb-4 md:pb-5">
-        <h1 className="text-xl sm:text-3xl font-extrabold text-[#0B1F3A]">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#E8DEC9] pb-4 md:pb-5">
+        <h1 className="text-xl sm:text-3xl font-extrabold text-[#1E265C]">
           محصولات فروشگاه شوکا
         </h1>
 
@@ -298,7 +298,7 @@ export const ShopArchiveView: React.FC<ShopArchiveViewProps> = ({
           <button
             type="button"
             onClick={() => onToggleMobileFilters(!mobileFiltersOpen)}
-            className="lg:hidden min-h-[40px] px-4 py-2 rounded-xl bg-[#F5F7FA] border border-[#DCE2EC] text-xs font-semibold text-[#8F6714] inline-flex items-center gap-2 cursor-pointer"
+            className="lg:hidden min-h-[40px] px-4 py-2 rounded-xl bg-[#FFF9E9] border border-[#DDD0BE] text-xs font-semibold text-[#9A6A00] inline-flex items-center gap-2 cursor-pointer"
           >
             <Filter className="w-3.5 h-3.5" />
             <span>فیلتر محصولات</span>
@@ -321,20 +321,20 @@ export const ShopArchiveView: React.FC<ShopArchiveViewProps> = ({
             aria-label="فیلترهای محصولات"
           >
             <div
-              className="fixed inset-0 bg-[#071426]/45 backdrop-blur-xs"
+              className="fixed inset-0 bg-[#141A42]/45 backdrop-blur-xs"
               onClick={() => onToggleMobileFilters(false)}
             />
-            <div className="relative z-10 w-full md:max-w-lg max-h-[84vh] bg-[#F5F7FA] rounded-t-3xl md:rounded-3xl border border-[#E5E8EE] shadow-2xl flex flex-col overflow-hidden animate-sheet-up">
-              <div className="px-5 py-4 bg-white border-b border-[#E5E8EE] flex items-center justify-between shrink-0">
+            <div className="relative z-10 w-full md:max-w-lg max-h-[84vh] bg-[#FFF9E9] rounded-t-3xl md:rounded-3xl border border-[#E8DEC9] shadow-2xl flex flex-col overflow-hidden animate-sheet-up">
+              <div className="px-5 py-4 bg-white border-b border-[#E8DEC9] flex items-center justify-between shrink-0">
                 <div className="flex items-center gap-2">
-                  <Filter className="w-4 h-4 text-[#8F6714]" />
-                  <span className="text-sm font-bold text-[#0B1F3A]">فیلتر محصولات</span>
+                  <Filter className="w-4 h-4 text-[#9A6A00]" />
+                  <span className="text-sm font-bold text-[#1E265C]">فیلتر محصولات</span>
                 </div>
                 <button
                   type="button"
                   onClick={() => onToggleMobileFilters(false)}
                   aria-label="بستن فیلترها"
-                  className="w-9 h-9 rounded-xl flex items-center justify-center text-zinc-600 hover:bg-[#F5F7FA] cursor-pointer"
+                  className="w-9 h-9 rounded-xl flex items-center justify-center text-zinc-600 hover:bg-[#FFF9E9] cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -342,11 +342,11 @@ export const ShopArchiveView: React.FC<ShopArchiveViewProps> = ({
 
               <div className="flex-1 overflow-y-auto p-5">{filterSidebarContent}</div>
 
-              <div className="p-4 bg-white border-t border-[#E5E8EE] shrink-0">
+              <div className="p-4 bg-white border-t border-[#E8DEC9] shrink-0">
                 <button
                   type="button"
                   onClick={() => onToggleMobileFilters(false)}
-                  className="w-full h-11 rounded-xl bg-[#0B1F3A] hover:bg-[#8F6714] text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer tabular-nums"
+                  className="w-full h-11 rounded-xl bg-[#1E265C] hover:bg-[#9A6A00] text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer tabular-nums"
                 >
                   مشاهده {toPersianDigits(filteredProducts.length)} محصول
                 </button>
@@ -361,7 +361,7 @@ export const ShopArchiveView: React.FC<ShopArchiveViewProps> = ({
         {/* Desktop Persistent Sidebar with All Product Filters */}
         <aside
           aria-label="فیلترهای فروشگاه"
-          className="hidden lg:block lg:col-span-3 rounded-2xl bg-[#F5F7FA] border border-[#E5E8EE] p-5 sticky top-[132px]"
+          className="hidden lg:block lg:col-span-3 rounded-2xl bg-[#FFF9E9] border border-[#E8DEC9] p-5 sticky top-[132px]"
         >
           {filterSidebarContent}
         </aside>
@@ -369,7 +369,7 @@ export const ShopArchiveView: React.FC<ShopArchiveViewProps> = ({
         {/* Products Column */}
         <div className="lg:col-span-9 space-y-6">
           {/* Clean Top Sort & Summary Strip */}
-          <div className="flex items-center justify-between gap-3 rounded-2xl bg-[#F5F7FA] border border-[#E5E8EE] px-4 py-3">
+          <div className="flex items-center justify-between gap-3 rounded-2xl bg-[#FFF9E9] border border-[#E8DEC9] px-4 py-3">
             <div className="flex flex-wrap items-center gap-2 text-xs text-zinc-600 min-w-0">
               {/* Mobile shows concise "X از Y" count in place of "همه دسته‌ها" */}
               <span className="md:hidden font-semibold text-zinc-800 tabular-nums whitespace-nowrap">
@@ -400,13 +400,13 @@ export const ShopArchiveView: React.FC<ShopArchiveViewProps> = ({
 
             {/* Icon + Select only (no "مرتب‌سازی:" visible text label) */}
             <div className="flex items-center gap-2 mr-auto shrink-0">
-              <SlidersHorizontal className="w-4 h-4 text-[#8F6714] shrink-0" aria-hidden="true" />
+              <SlidersHorizontal className="w-4 h-4 text-[#9A6A00] shrink-0" aria-hidden="true" />
               <select
                 id="shop-sort"
                 aria-label="مرتب‌سازی محصولات"
                 value={sort}
                 onChange={(e) => setSort(e.target.value as SortOption)}
-                className="h-9 px-3 rounded-xl bg-white border border-[#E5E8EE] text-xs font-medium text-zinc-800 focus:outline-none focus:border-[#C9A14A] cursor-pointer"
+                className="h-9 px-3 rounded-xl bg-white border border-[#E8DEC9] text-xs font-medium text-zinc-800 focus:outline-none focus:border-[#FDB913] cursor-pointer"
               >
                 <option value="featured">پیشنهاد ویژه</option>
                 <option value="price-asc">ارزان‌ترین</option>
@@ -417,8 +417,8 @@ export const ShopArchiveView: React.FC<ShopArchiveViewProps> = ({
           </div>
 
           {filteredProducts.length === 0 ? (
-            <div className="rounded-3xl bg-[#F5F7FA] border border-[#E5E8EE] py-16 px-6 text-center space-y-4">
-              <p className="text-base font-semibold text-[#0B1F3A]">
+            <div className="rounded-3xl bg-[#FFF9E9] border border-[#E8DEC9] py-16 px-6 text-center space-y-4">
+              <p className="text-base font-semibold text-[#1E265C]">
                 محصولی با فیلترهای انتخاب‌شده پیدا نشد.
               </p>
               <p className="text-sm text-zinc-500">
@@ -427,7 +427,7 @@ export const ShopArchiveView: React.FC<ShopArchiveViewProps> = ({
               <button
                 type="button"
                 onClick={resetFilters}
-                className="min-h-[44px] px-5 py-2.5 rounded-xl bg-[#0B1F3A] text-white text-sm font-medium inline-flex items-center gap-2 cursor-pointer"
+                className="min-h-[44px] px-5 py-2.5 rounded-xl bg-[#1E265C] text-white text-sm font-medium inline-flex items-center gap-2 cursor-pointer"
               >
                 <RotateCcw className="w-4 h-4" />
                 <span>بازنشانی همه فیلترها</span>
@@ -440,11 +440,11 @@ export const ShopArchiveView: React.FC<ShopArchiveViewProps> = ({
                   const isWish = wishlistIds.includes(product.id);
                   return (
                     <article key={product.id} className="group flex flex-col">
-                      <div className="relative aspect-square rounded-2xl bg-white border border-[#E5E8EE] group-hover:border-[#D4B475] transition-colors overflow-hidden p-2.5">
+                      <div className="relative aspect-square rounded-2xl bg-white border border-[#E8DEC9] group-hover:border-[#D7BA98] transition-colors overflow-hidden p-2.5">
                         <button
                           type="button"
                           onClick={() => onSelectProduct(product.id)}
-                          className="w-full h-full rounded-xl overflow-hidden block cursor-pointer bg-[#F5F7FA]"
+                          className="w-full h-full rounded-xl overflow-hidden block cursor-pointer bg-[#FFF9E9]"
                           aria-label={`جزئیات ${product.name}`}
                         >
                           <ProductVisual
@@ -465,8 +465,8 @@ export const ShopArchiveView: React.FC<ShopArchiveViewProps> = ({
                           }
                           className={`absolute top-4 left-4 w-8 h-8 rounded-lg border flex items-center justify-center transition-colors cursor-pointer ${
                             isWish
-                              ? 'bg-[#C9A14A] border-[#C9A14A] text-white'
-                              : 'bg-white/90 border-[#E5E8EE] text-zinc-500 hover:text-[#8F6714]'
+                              ? 'bg-[#FDB913] border-[#FDB913] text-[#1E265C]'
+                              : 'bg-white/90 border-[#E8DEC9] text-zinc-500 hover:text-[#9A6A00]'
                           }`}
                         >
                           <Heart className="w-3.5 h-3.5" fill={isWish ? 'currentColor' : 'none'} />
@@ -492,7 +492,7 @@ export const ShopArchiveView: React.FC<ShopArchiveViewProps> = ({
                             onClick={() => onSelectProduct(product.id)}
                             className="mt-1 text-right block w-full cursor-pointer"
                           >
-                            <h2 className="text-xs sm:text-sm font-semibold text-[#0B1F3A] group-hover:text-[#8F6714] transition-colors line-clamp-2 leading-snug min-h-[38px]">
+                            <h2 className="text-xs sm:text-sm font-semibold text-[#1E265C] group-hover:text-[#9A6A00] transition-colors line-clamp-2 leading-snug min-h-[38px]">
                               {product.name}
                             </h2>
                           </button>
@@ -500,7 +500,7 @@ export const ShopArchiveView: React.FC<ShopArchiveViewProps> = ({
 
                         <div className="space-y-2.5">
                           <div className="flex items-baseline justify-between gap-2">
-                            <p className="text-xs sm:text-sm font-bold text-[#0B1F3A] tabular-nums">
+                            <p className="text-xs sm:text-sm font-bold text-[#1E265C] tabular-nums">
                               {formatToman(product.price)}
                             </p>
                             {product.oldPrice && (
@@ -514,7 +514,7 @@ export const ShopArchiveView: React.FC<ShopArchiveViewProps> = ({
                             type="button"
                             onClick={() => onQuickAdd(product)}
                             disabled={product.stock <= 0}
-                            className="w-full h-9 rounded-xl border border-[#DCE2EC] bg-white hover:bg-[#C9A14A] hover:text-white hover:border-[#C9A14A] text-[#8F6714] text-xs font-medium inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer disabled:opacity-50"
+                            className="w-full h-9 rounded-xl border border-[#DDD0BE] bg-white hover:bg-[#FDB913] hover:text-[#1E265C] hover:border-[#FDB913] text-[#9A6A00] text-xs font-medium inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer disabled:opacity-50"
                           >
                             <ShoppingBag className="w-3.5 h-3.5" />
                             <span>افزودن به سبد</span>
@@ -530,7 +530,7 @@ export const ShopArchiveView: React.FC<ShopArchiveViewProps> = ({
               {totalPages > 1 && (
                 <nav
                   aria-label="صفحه‌بندی محصولات"
-                  className="pt-4 border-t border-[#E5E8EE] flex flex-col sm:flex-row items-center justify-between gap-4"
+                  className="pt-4 border-t border-[#E8DEC9] flex flex-col sm:flex-row items-center justify-between gap-4"
                 >
                   <p className="text-xs text-zinc-500 tabular-nums">
                     صفحه {toPersianDigits(safePage)} از {toPersianDigits(totalPages)} · نمایش{' '}
@@ -545,7 +545,7 @@ export const ShopArchiveView: React.FC<ShopArchiveViewProps> = ({
                       onClick={() => handlePageChange(safePage - 1)}
                       disabled={safePage === 1}
                       aria-label="صفحه قبلی"
-                      className="h-9 px-2.5 rounded-xl border border-[#E5E8EE] bg-white hover:border-[#C9A14A] text-zinc-700 disabled:opacity-40 disabled:pointer-events-none inline-flex items-center gap-1 text-xs font-medium transition-colors cursor-pointer"
+                      className="h-9 px-2.5 rounded-xl border border-[#E8DEC9] bg-white hover:border-[#FDB913] text-zinc-700 disabled:opacity-40 disabled:pointer-events-none inline-flex items-center gap-1 text-xs font-medium transition-colors cursor-pointer"
                     >
                       <ChevronRight className="w-4 h-4" />
                       <span className="hidden sm:inline">قبلی</span>
@@ -561,8 +561,8 @@ export const ShopArchiveView: React.FC<ShopArchiveViewProps> = ({
                           aria-current={active ? 'page' : undefined}
                           className={`w-9 h-9 rounded-xl text-xs font-bold tabular-nums transition-colors cursor-pointer ${
                             active
-                              ? 'bg-[#C9A14A] text-white shadow-xs'
-                              : 'bg-white border border-[#E5E8EE] text-zinc-700 hover:border-[#C9A14A] hover:text-[#8F6714]'
+                              ? 'bg-[#FDB913] text-[#1E265C] shadow-xs'
+                              : 'bg-white border border-[#E8DEC9] text-zinc-700 hover:border-[#FDB913] hover:text-[#9A6A00]'
                           }`}
                         >
                           {toPersianDigits(pageNum)}
@@ -575,7 +575,7 @@ export const ShopArchiveView: React.FC<ShopArchiveViewProps> = ({
                       onClick={() => handlePageChange(safePage + 1)}
                       disabled={safePage === totalPages}
                       aria-label="صفحه بعدی"
-                      className="h-9 px-2.5 rounded-xl border border-[#E5E8EE] bg-white hover:border-[#C9A14A] text-zinc-700 disabled:opacity-40 disabled:pointer-events-none inline-flex items-center gap-1 text-xs font-medium transition-colors cursor-pointer"
+                      className="h-9 px-2.5 rounded-xl border border-[#E8DEC9] bg-white hover:border-[#FDB913] text-zinc-700 disabled:opacity-40 disabled:pointer-events-none inline-flex items-center gap-1 text-xs font-medium transition-colors cursor-pointer"
                     >
                       <span className="hidden sm:inline">بعدی</span>
                       <ChevronLeft className="w-4 h-4" />

@@ -51,7 +51,7 @@ export const GoldFlourishDivider: React.FC<{ className?: string }> = ({ classNam
     viewBox="0 0 220 20"
     fill="none"
     aria-hidden="true"
-    className={`w-44 h-5 text-[#C9A14A] ${className}`}
+    className={`w-44 h-5 text-[#FDB913] ${className}`}
   >
     <path
       d="M8 10H82M138 10H212"

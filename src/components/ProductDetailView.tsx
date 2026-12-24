@@ -149,16 +149,16 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
         <button
           type="button"
           onClick={onNavigateHome}
-          className="inline-flex items-center gap-1.5 hover:text-[#8F6714] transition-colors cursor-pointer"
+          className="inline-flex items-center gap-1.5 hover:text-[#9A6A00] transition-colors cursor-pointer"
         >
-          <Home className="w-3.5 h-3.5 text-[#8F6714]" />
+          <Home className="w-3.5 h-3.5 text-[#9A6A00]" />
           <span>خانه</span>
         </button>
         <ChevronLeft className="w-3.5 h-3.5 text-zinc-400 shrink-0" aria-hidden="true" />
         <button
           type="button"
           onClick={() => onNavigateShop()}
-          className="hover:text-[#8F6714] transition-colors cursor-pointer"
+          className="hover:text-[#9A6A00] transition-colors cursor-pointer"
         >
           فروشگاه محصولات
         </button>
@@ -166,13 +166,13 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
         <button
           type="button"
           onClick={() => onNavigateShop(product.category)}
-          className="hover:text-[#8F6714] transition-colors cursor-pointer"
+          className="hover:text-[#9A6A00] transition-colors cursor-pointer"
         >
           {product.categoryLabel}
         </button>
         <ChevronLeft className="w-3.5 h-3.5 text-zinc-400 shrink-0" aria-hidden="true" />
         <span
-          className="font-semibold text-[#0B1F3A] truncate max-w-[200px] sm:max-w-md"
+          className="font-semibold text-[#1E265C] truncate max-w-[200px] sm:max-w-md"
           aria-current="page"
         >
           {product.name}
@@ -180,15 +180,15 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
       </nav>
 
       {/* Main Purchase Header Module */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start bg-white border border-[#E5E8EE] rounded-3xl p-5 sm:p-8">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start bg-white border border-[#E8DEC9] rounded-3xl p-5 sm:p-8">
         {/* Interactive Multi-Angle Product Gallery + Lightbox Trigger */}
         <div className="lg:col-span-5 space-y-3.5">
-          <div className="relative aspect-square rounded-2xl overflow-hidden bg-[#F5F7FA] border border-[#E5E8EE] group">
+          <div className="relative aspect-square rounded-2xl overflow-hidden bg-[#FFF9E9] border border-[#E8DEC9] group">
             <button
               type="button"
               onClick={() => openLightboxAt(activeSlideIndex)}
               aria-label={`بزرگ‌نمایی ${activeSlide.caption}`}
-              className="w-full h-full block cursor-zoom-in focus-visible:outline-2 focus-visible:outline-[#C9A14A]"
+              className="w-full h-full block cursor-zoom-in focus-visible:outline-2 focus-visible:outline-[#FDB913]"
             >
               <ProductVisual
                 visualType={activeSlide.visualType}
@@ -204,7 +204,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                   type="button"
                   onClick={() => stepSlide(-1)}
                   aria-label="تصویر قبلی محصول"
-                  className="w-9 h-9 rounded-xl bg-white/90 hover:bg-white border border-[#DCE2EC] text-zinc-800 flex items-center justify-center shadow-xs absolute right-3 top-1/2 -translate-y-1/2 opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity cursor-pointer"
+                  className="w-9 h-9 rounded-xl bg-white/90 hover:bg-white border border-[#DDD0BE] text-zinc-800 flex items-center justify-center shadow-xs absolute right-3 top-1/2 -translate-y-1/2 opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity cursor-pointer"
                 >
                   <ChevronRight className="w-4 h-4" />
                 </button>
@@ -212,7 +212,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                   type="button"
                   onClick={() => stepSlide(1)}
                   aria-label="تصویر بعدی محصول"
-                  className="w-9 h-9 rounded-xl bg-white/90 hover:bg-white border border-[#DCE2EC] text-zinc-800 flex items-center justify-center shadow-xs absolute left-3 top-1/2 -translate-y-1/2 opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity cursor-pointer"
+                  className="w-9 h-9 rounded-xl bg-white/90 hover:bg-white border border-[#DDD0BE] text-zinc-800 flex items-center justify-center shadow-xs absolute left-3 top-1/2 -translate-y-1/2 opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity cursor-pointer"
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </button>
@@ -220,16 +220,16 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
             )}
 
             <div className="absolute bottom-3 inset-x-3 flex items-center justify-between pointer-events-none">
-              <span className="px-2.5 py-1 rounded-lg bg-[#0B1F3A]/75 text-white text-[11px] font-medium tabular-nums backdrop-blur-xs">
+              <span className="px-2.5 py-1 rounded-lg bg-[#1E265C]/75 text-white text-[11px] font-medium tabular-nums backdrop-blur-xs">
                 {toPersianDigits(activeSlideIndex + 1)} / {toPersianDigits(gallerySlides.length)}
               </span>
 
               <button
                 type="button"
                 onClick={() => openLightboxAt(activeSlideIndex)}
-                className="pointer-events-auto inline-flex items-center gap-1.5 h-8 px-3 rounded-xl bg-white/95 hover:bg-white border border-[#DCE2EC] text-zinc-800 hover:text-[#8F6714] text-[11px] font-semibold shadow-xs transition-colors cursor-pointer"
+                className="pointer-events-auto inline-flex items-center gap-1.5 h-8 px-3 rounded-xl bg-white/95 hover:bg-white border border-[#DDD0BE] text-zinc-800 hover:text-[#9A6A00] text-[11px] font-semibold shadow-xs transition-colors cursor-pointer"
               >
-                <ZoomIn className="w-3.5 h-3.5 text-[#8F6714]" />
+                <ZoomIn className="w-3.5 h-3.5 text-[#9A6A00]" />
                 <span>بزرگ‌نمایی</span>
               </button>
             </div>
@@ -247,10 +247,10 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                     onClick={() => setActiveSlideIndex(idx)}
                     aria-label={`نمایش ${slide.caption}`}
                     aria-current={isActive ? 'true' : undefined}
-                    className={`aspect-square rounded-xl overflow-hidden bg-[#F5F7FA] border-2 transition-all cursor-pointer p-0.5 ${
+                    className={`aspect-square rounded-xl overflow-hidden bg-[#FFF9E9] border-2 transition-all cursor-pointer p-0.5 ${
                       isActive
-                        ? 'border-[#C9A14A] ring-2 ring-[#C9A14A]/20'
-                        : 'border-[#E5E8EE] hover:border-[#D4B475] opacity-80 hover:opacity-100'
+                        ? 'border-[#FDB913] ring-2 ring-[#FDB913]/20'
+                        : 'border-[#E8DEC9] hover:border-[#D7BA98] opacity-80 hover:opacity-100'
                     }`}
                   >
                     <span className="w-full h-full rounded-lg overflow-hidden block">
@@ -267,16 +267,16 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
           )}
 
           <div className="grid grid-cols-3 gap-2.5 text-[11px] sm:text-xs text-zinc-600 pt-1">
-            <div className="p-2.5 rounded-xl bg-[#F5F7FA] border border-[#E5E8EE] flex items-center gap-1.5">
-              <ShieldCheck className="w-4 h-4 text-[#8F6714] shrink-0" />
+            <div className="p-2.5 rounded-xl bg-[#FFF9E9] border border-[#E8DEC9] flex items-center gap-1.5">
+              <ShieldCheck className="w-4 h-4 text-[#9A6A00] shrink-0" />
               <span className="truncate">تضمین اصالت سنگ</span>
             </div>
-            <div className="p-2.5 rounded-xl bg-[#F5F7FA] border border-[#E5E8EE] flex items-center gap-1.5">
-              <BadgeCheck className="w-4 h-4 text-[#8F6714] shrink-0" />
+            <div className="p-2.5 rounded-xl bg-[#FFF9E9] border border-[#E8DEC9] flex items-center gap-1.5">
+              <BadgeCheck className="w-4 h-4 text-[#9A6A00] shrink-0" />
               <span className="truncate">اصالت تضمینی</span>
             </div>
-            <div className="p-2.5 rounded-xl bg-[#F5F7FA] border border-[#E5E8EE] flex items-center gap-1.5">
-              <Truck className="w-4 h-4 text-[#8F6714] shrink-0" />
+            <div className="p-2.5 rounded-xl bg-[#FFF9E9] border border-[#E8DEC9] flex items-center gap-1.5">
+              <Truck className="w-4 h-4 text-[#9A6A00] shrink-0" />
               <span className="truncate">ارسال بیمه‌شده</span>
             </div>
           </div>
@@ -286,7 +286,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
         <div className="lg:col-span-7 space-y-6">
           <div>
             <div className="flex flex-wrap items-center gap-2 text-xs text-zinc-500">
-              <span className="font-semibold text-[#8F6714]">{product.brand}</span>
+              <span className="font-semibold text-[#9A6A00]">{product.brand}</span>
               <span aria-hidden="true">·</span>
               <span>{product.categoryLabel}</span>
               <span aria-hidden="true">·</span>
@@ -295,7 +295,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
               </span>
             </div>
 
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0B1F3A] mt-2">
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-[#1E265C] mt-2">
               {product.name}
             </h1>
 
@@ -305,9 +305,9 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
           </div>
 
           {/* Color Selector */}
-          <div className="space-y-2.5 pt-2 border-t border-[#E6ECF5]">
+          <div className="space-y-2.5 pt-2 border-t border-[#F2E6CD]">
             <p className="text-xs font-semibold text-zinc-700">
-              رنگ انتخاب‌شده: <span className="text-[#8F6714]">{selectedColor}</span>
+              رنگ انتخاب‌شده: <span className="text-[#9A6A00]">{selectedColor}</span>
             </p>
             <div className="flex flex-wrap gap-2.5">
               {product.colors.map((color) => {
@@ -319,8 +319,8 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                     onClick={() => setSelectedColor(color.name)}
                     className={`min-h-[40px] px-3.5 py-2 rounded-xl border text-xs font-medium inline-flex items-center gap-2 transition-colors cursor-pointer ${
                       active
-                        ? 'border-[#C9A14A] bg-[#F5F7FA] text-[#0B1F3A] font-semibold'
-                        : 'border-[#E5E8EE] bg-white text-zinc-600 hover:border-zinc-400'
+                        ? 'border-[#FDB913] bg-[#FFF9E9] text-[#1E265C] font-semibold'
+                        : 'border-[#E8DEC9] bg-white text-zinc-600 hover:border-zinc-400'
                     }`}
                   >
                     <span
@@ -348,8 +348,8 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                       onClick={() => setSelectedStorage(st)}
                       className={`min-h-[40px] px-4 py-2 rounded-xl border text-xs font-medium transition-colors cursor-pointer ${
                         active
-                          ? 'bg-[#0B1F3A] text-white border-[#0B1F3A]'
-                          : 'bg-white text-zinc-700 border-[#E5E8EE] hover:border-[#C9A14A]'
+                          ? 'bg-[#1E265C] text-white border-[#1E265C]'
+                          : 'bg-white text-zinc-700 border-[#E8DEC9] hover:border-[#FDB913]'
                       }`}
                     >
                       {st}
@@ -361,12 +361,12 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
           )}
 
           {/* Price & Actions Box */}
-          <div className="p-5 rounded-2xl bg-[#F5F7FA] border border-[#E5E8EE] space-y-4">
+          <div className="p-5 rounded-2xl bg-[#FFF9E9] border border-[#E8DEC9] space-y-4">
             <div className="flex items-center justify-between gap-4">
               <div>
                 <p className="text-xs text-zinc-500">{product.warranty}</p>
                 <div className="flex items-baseline gap-3 mt-1">
-                  <span className="text-xl sm:text-2xl font-extrabold text-[#0B1F3A] tabular-nums">
+                  <span className="text-xl sm:text-2xl font-extrabold text-[#1E265C] tabular-nums">
                     {formatToman(product.price)}
                   </span>
                   {product.oldPrice && (
@@ -376,7 +376,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                   )}
                 </div>
               </div>
-              <span className="text-xs font-semibold text-[#8F6714] tabular-nums">
+              <span className="text-xs font-semibold text-[#9A6A00] tabular-nums">
                 {product.stock > 0
                   ? `موجود در انبار (${toPersianDigits(product.stock)})`
                   : 'ناموجود'}
@@ -388,9 +388,9 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                 type="button"
                 disabled={product.stock <= 0}
                 onClick={() => onAddToCart(product, selectedColor, selectedStorage)}
-                className="flex-1 min-h-[48px] px-5 py-3 rounded-xl bg-[#0B1F3A] hover:bg-[#112A4C] text-white text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:opacity-50"
+                className="flex-1 min-h-[48px] px-5 py-3 rounded-xl bg-[#1E265C] hover:bg-[#263070] text-white text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:opacity-50"
               >
-                <ShoppingBag className="w-4 h-4 text-[#E2C275]" />
+                <ShoppingBag className="w-4 h-4 text-[#FDB913]" />
                 <span>افزودن به سبد خرید</span>
               </button>
 
@@ -400,8 +400,8 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                 aria-label={isWishlisted ? 'حذف از علاقه‌مندی‌ها' : 'افزودن به علاقه‌مندی‌ها'}
                 className={`min-w-[48px] min-h-[48px] rounded-xl border flex items-center justify-center transition-colors cursor-pointer ${
                   isWishlisted
-                    ? 'bg-[#C9A14A] border-[#C9A14A] text-white'
-                    : 'bg-white border-[#E5E8EE] text-zinc-700 hover:border-[#C9A14A]'
+                    ? 'bg-[#FDB913] border-[#FDB913] text-[#1E265C]'
+                    : 'bg-white border-[#E8DEC9] text-zinc-700 hover:border-[#FDB913]'
                 }`}
               >
                 <Heart className="w-5 h-5" fill={isWishlisted ? 'currentColor' : 'none'} />
@@ -411,11 +411,11 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
 
           {/* Highlights */}
           <div className="space-y-2.5">
-            <h2 className="text-sm font-bold text-[#0B1F3A]">ویژگی‌های کلیدی محصول</h2>
+            <h2 className="text-sm font-bold text-[#1E265C]">ویژگی‌های کلیدی محصول</h2>
             <ul className="space-y-2">
               {product.highlights.map((item) => (
                 <li key={item} className="flex items-start gap-2 text-xs sm:text-sm text-zinc-700">
-                  <CheckCircle2 className="w-4 h-4 text-[#C9A14A] shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-4 h-4 text-[#FDB913] shrink-0 mt-0.5" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -428,20 +428,20 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Main Column: Editorial Description & Customer Reviews */}
         <div className="lg:col-span-8 space-y-8">
-          <section className="rounded-3xl bg-white border border-[#E5E8EE] p-6 sm:p-8 space-y-4">
-            <h2 className="text-lg font-bold text-[#0B1F3A]">معرفی تخصصی و بررسی محصول</h2>
+          <section className="rounded-3xl bg-white border border-[#E8DEC9] p-6 sm:p-8 space-y-4">
+            <h2 className="text-lg font-bold text-[#1E265C]">معرفی تخصصی و بررسی محصول</h2>
             <p className="text-sm sm:text-[15px] text-zinc-700 leading-[1.9]">
               {product.description}
             </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-3 border-t border-[#E6ECF5] text-xs text-zinc-600">
-              <div className="p-3.5 rounded-xl bg-[#F5F7FA]">
-                <p className="font-bold text-[#0B1F3A]">تضمین اصالت سنگ طبیعی</p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-3 border-t border-[#F2E6CD] text-xs text-zinc-600">
+              <div className="p-3.5 rounded-xl bg-[#FFF9E9]">
+                <p className="font-bold text-[#1E265C]">تضمین اصالت سنگ طبیعی</p>
                 <p className="mt-1 leading-relaxed">
                   انتخاب دقیق سنگ‌های طبیعی و مروارید پرورشی همراه با کارت اصالت و راهنمای نگهداری شوکا.
                 </p>
               </div>
-              <div className="p-3.5 rounded-xl bg-[#F5F7FA]">
-                <p className="font-bold text-[#0B1F3A]">۷ روز ضمانت بازگشت و تعویض</p>
+              <div className="p-3.5 rounded-xl bg-[#FFF9E9]">
+                <p className="font-bold text-[#1E265C]">۷ روز ضمانت بازگشت و تعویض</p>
                 <p className="mt-1 leading-relaxed">
                   در صورت مغایرت با مشخصات یا آسیب در ارسال، تعویض و مرجوعی سریع با هماهنگی پشتیبانی انجام می‌شود.
                 </p>
@@ -450,9 +450,9 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
           </section>
 
           {/* Reviews & Submission */}
-          <section className="bg-white border border-[#E5E8EE] rounded-3xl p-6 sm:p-8 space-y-6">
+          <section className="bg-white border border-[#E8DEC9] rounded-3xl p-6 sm:p-8 space-y-6">
             <div className="flex items-center justify-between">
-              <h2 className="text-lg font-bold text-[#0B1F3A]">دیدگاه خریداران</h2>
+              <h2 className="text-lg font-bold text-[#1E265C]">دیدگاه خریداران</h2>
               <span className="text-xs text-zinc-500 tabular-nums">
                 {toPersianDigits(reviews.length)} دیدگاه ثبت‌شده
               </span>
@@ -467,16 +467,16 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                 reviews.map((rev) => (
                   <div
                     key={rev.id}
-                    className="p-4 rounded-2xl bg-[#F5F7FA] border border-[#E5E8EE] space-y-2"
+                    className="p-4 rounded-2xl bg-[#FFF9E9] border border-[#E8DEC9] space-y-2"
                   >
                     <div className="flex items-center justify-between text-xs">
                       <div className="flex items-center gap-2">
-                        <span className="font-semibold text-[#0B1F3A]">{rev.author}</span>
+                        <span className="font-semibold text-[#1E265C]">{rev.author}</span>
                         {rev.verified && (
-                          <span className="text-[#8F6714]">· خریدار تاییدشده</span>
+                          <span className="text-[#9A6A00]">· خریدار تاییدشده</span>
                         )}
                       </div>
-                      <div className="flex items-center gap-1 text-[#C9A14A] tabular-nums">
+                      <div className="flex items-center gap-1 text-[#FDB913] tabular-nums">
                         <Star className="w-3.5 h-3.5 fill-current" />
                         <span>{toPersianDigits(rev.rating)}</span>
                         <span className="text-zinc-400 mr-1">· {rev.date}</span>
@@ -488,8 +488,8 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
               )}
             </div>
 
-            <form onSubmit={handleReviewSubmit} className="pt-4 border-t border-[#E5E8EE] space-y-3">
-              <h3 className="text-sm font-semibold text-[#0B1F3A]">ثبت دیدگاه جدید</h3>
+            <form onSubmit={handleReviewSubmit} className="pt-4 border-t border-[#E8DEC9] space-y-3">
+              <h3 className="text-sm font-semibold text-[#1E265C]">ثبت دیدگاه جدید</h3>
               {reviewError && (
                 <p className="text-xs text-red-700 bg-red-50 border border-red-200 rounded-xl px-3 py-2">
                   {reviewError}
@@ -512,7 +512,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                     value={authorName}
                     onChange={(e) => setAuthorName(e.target.value)}
                     placeholder="مثلاً مهرداد علوی"
-                    className="w-full h-11 px-3.5 rounded-xl bg-[#F5F7FA] border border-[#E5E8EE] text-sm focus:outline-none focus:border-[#C9A14A] focus:bg-white"
+                    className="w-full h-11 px-3.5 rounded-xl bg-[#FFF9E9] border border-[#E8DEC9] text-sm focus:outline-none focus:border-[#FDB913] focus:bg-white"
                   />
                 </div>
                 <div>
@@ -523,7 +523,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                     id="rev-rating"
                     value={rating}
                     onChange={(e) => setRating(Number(e.target.value))}
-                    className="w-full h-11 px-3.5 rounded-xl bg-[#F5F7FA] border border-[#E5E8EE] text-sm focus:outline-none focus:border-[#C9A14A] focus:bg-white"
+                    className="w-full h-11 px-3.5 rounded-xl bg-[#FFF9E9] border border-[#E8DEC9] text-sm focus:outline-none focus:border-[#FDB913] focus:bg-white"
                   >
                     <option value={5}>۵ از ۵ — عالی</option>
                     <option value={4}>۴ از ۵ — بسیار خوب</option>
@@ -543,13 +543,13 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                   value={comment}
                   onChange={(e) => setComment(e.target.value)}
                   placeholder="تجربه خود از کیفیت ساخت، باتری یا ارسال را بنویسید..."
-                  className="w-full p-3.5 rounded-xl bg-[#F5F7FA] border border-[#E5E8EE] text-sm focus:outline-none focus:border-[#C9A14A] focus:bg-white"
+                  className="w-full p-3.5 rounded-xl bg-[#FFF9E9] border border-[#E8DEC9] text-sm focus:outline-none focus:border-[#FDB913] focus:bg-white"
                 />
               </div>
 
               <button
                 type="submit"
-                className="min-h-[44px] px-5 py-2.5 rounded-xl bg-[#0B1F3A] hover:bg-[#112A4C] text-white text-xs sm:text-sm font-semibold cursor-pointer"
+                className="min-h-[44px] px-5 py-2.5 rounded-xl bg-[#1E265C] hover:bg-[#263070] text-white text-xs sm:text-sm font-semibold cursor-pointer"
               >
                 ارسال دیدگاه
               </button>
@@ -563,16 +563,16 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
           className="lg:col-span-4 space-y-6 lg:sticky lg:top-[132px]"
         >
           {/* Technical Specs Box */}
-          <section className="rounded-3xl bg-[#F5F7FA] border border-[#E5E8EE] p-6 space-y-4">
+          <section className="rounded-3xl bg-[#FFF9E9] border border-[#E8DEC9] p-6 space-y-4">
             <div className="flex items-center gap-2">
-              <Cpu className="w-4 h-4 text-[#8F6714]" />
-              <h2 className="text-base font-bold text-[#0B1F3A]">مشخصات فنی محصول</h2>
+              <Cpu className="w-4 h-4 text-[#9A6A00]" />
+              <h2 className="text-base font-bold text-[#1E265C]">مشخصات فنی محصول</h2>
             </div>
-            <dl className="divide-y divide-[#EAE4D7]">
+            <dl className="divide-y divide-[#E7D9C6]">
               {product.specs.map((spec) => (
                 <div key={spec.label} className="py-2.5 flex items-start justify-between gap-3 text-xs">
                   <dt className="text-zinc-500 shrink-0">{spec.label}</dt>
-                  <dd className="font-semibold text-[#0B1F3A] text-left tabular-nums leading-relaxed">
+                  <dd className="font-semibold text-[#1E265C] text-left tabular-nums leading-relaxed">
                     {spec.value}
                   </dd>
                 </div>
@@ -582,9 +582,9 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
 
           {/* Related Products Box */}
           {relatedProducts.length > 0 && (
-            <section className="rounded-3xl bg-white border border-[#E5E8EE] p-6 space-y-4">
+            <section className="rounded-3xl bg-white border border-[#E8DEC9] p-6 space-y-4">
               <div className="flex items-center justify-between">
-                <h2 className="text-base font-bold text-[#0B1F3A]">محصولات مرتبط</h2>
+                <h2 className="text-base font-bold text-[#1E265C]">محصولات مرتبط</h2>
                 <span className="text-[11px] text-zinc-500">پیشنهاد مکمل</span>
               </div>
 
@@ -594,9 +594,9 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                     key={rel.id}
                     type="button"
                     onClick={() => onSelectProduct(rel.id)}
-                    className="group w-full p-3 rounded-2xl bg-[#F5F7FA] hover:bg-white border border-[#E5E8EE] hover:border-[#C9A14A] flex items-center gap-3 text-right transition-colors cursor-pointer"
+                    className="group w-full p-3 rounded-2xl bg-[#FFF9E9] hover:bg-white border border-[#E8DEC9] hover:border-[#FDB913] flex items-center gap-3 text-right transition-colors cursor-pointer"
                   >
-                    <span className="w-14 h-14 rounded-xl overflow-hidden bg-white border border-[#E5E8EE] shrink-0">
+                    <span className="w-14 h-14 rounded-xl overflow-hidden bg-white border border-[#E8DEC9] shrink-0">
                       <ProductVisual
                         visualType={rel.visualType}
                         image={rel.image}
@@ -604,17 +604,17 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                       />
                     </span>
                     <span className="min-w-0 flex-1">
-                      <span className="block text-xs font-bold text-[#0B1F3A] group-hover:text-[#8F6714] truncate">
+                      <span className="block text-xs font-bold text-[#1E265C] group-hover:text-[#9A6A00] truncate">
                         {rel.name}
                       </span>
                       <span className="block text-[11px] text-zinc-500 mt-0.5">
                         {rel.categoryLabel} · {rel.brand}
                       </span>
-                      <span className="block text-xs font-bold text-[#8F6714] mt-1 tabular-nums">
+                      <span className="block text-xs font-bold text-[#9A6A00] mt-1 tabular-nums">
                         {formatToman(rel.price)}
                       </span>
                     </span>
-                    <ChevronLeft className="w-4 h-4 text-zinc-400 group-hover:text-[#8F6714] shrink-0" />
+                    <ChevronLeft className="w-4 h-4 text-zinc-400 group-hover:text-[#9A6A00] shrink-0" />
                   </button>
                 ))}
               </div>
@@ -631,7 +631,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
             role="dialog"
             aria-modal="true"
             aria-label={`گالری تصاویر ${product.name}`}
-            className="fixed inset-0 z-[100] h-[100dvh] w-screen bg-[#071426]/92 backdrop-blur-md flex flex-col justify-between p-3 sm:p-6 overflow-hidden"
+            className="fixed inset-0 z-[100] h-[100dvh] w-screen bg-[#141A42]/92 backdrop-blur-md flex flex-col justify-between p-3 sm:p-6 overflow-hidden"
             onClick={() => setLightboxOpen(false)}
           >
             {/* Top Toolbar */}
@@ -657,7 +657,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                   <ZoomOut className="w-4 h-4" />
                 </button>
 
-                <span className="hidden sm:inline-flex items-center justify-center min-w-[54px] h-10 px-2.5 rounded-xl bg-white/10 border border-white/15 text-xs font-semibold text-[#FCE7B2] tabular-nums">
+                <span className="hidden sm:inline-flex items-center justify-center min-w-[54px] h-10 px-2.5 rounded-xl bg-white/10 border border-white/15 text-xs font-semibold text-[#FFE399] tabular-nums">
                   {toPersianDigits(Math.round(zoomLevel * 100))}٪
                 </span>
 
@@ -686,7 +686,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                   type="button"
                   onClick={() => setLightboxOpen(false)}
                   aria-label="بستن گالری"
-                  className="w-11 h-11 rounded-xl bg-white text-[#0B1F3A] hover:bg-[#F5F7FA] flex items-center justify-center transition-colors cursor-pointer mr-1"
+                  className="w-11 h-11 rounded-xl bg-white text-[#1E265C] hover:bg-[#FFF9E9] flex items-center justify-center transition-colors cursor-pointer mr-1"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -755,7 +755,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                     aria-label={`انتخاب ${slide.caption}`}
                     className={`w-14 h-14 sm:w-16 sm:h-16 rounded-xl overflow-hidden border-2 shrink-0 transition-all cursor-pointer bg-white p-0.5 ${
                       active
-                        ? 'border-[#E2C275] scale-105 shadow-lg'
+                        ? 'border-[#FDB913] scale-105 shadow-lg'
                         : 'border-white/20 opacity-60 hover:opacity-100'
                     }`}
                   >

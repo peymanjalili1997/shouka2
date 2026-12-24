@@ -21,17 +21,17 @@ export const FloatingContact: React.FC = () => {
       <div className="relative">
         {expanded && (
           <div
-            className="animate-sheet-up absolute bottom-full left-0 mb-3 w-64 rounded-2xl bg-white border border-[#E0E5EE] shadow-[0_18px_40px_-14px_rgba(11,31,58,0.22)] p-4 space-y-2.5"
+            className="animate-sheet-up absolute bottom-full left-0 mb-3 w-64 rounded-2xl bg-white border border-[#E0D3BF] shadow-[0_18px_40px_-14px_rgba(30,38,92,0.22)] p-4 space-y-2.5"
             role="dialog"
             aria-label="راه‌های ارتباط سریع شوکا"
           >
-            <div className="flex items-center justify-between border-b border-[#EEF1F6] pb-2">
-              <span className="text-xs font-bold text-[#0B1F3A]">ارتباط فوری با کارشناسان</span>
+            <div className="flex items-center justify-between border-b border-[#F6EEDB] pb-2">
+              <span className="text-xs font-bold text-[#1E265C]">ارتباط فوری با کارشناسان</span>
               <button
                 type="button"
                 onClick={() => setExpanded(false)}
                 aria-label="بستن پنجره تماس"
-                className="w-7 h-7 rounded-lg flex items-center justify-center text-slate-400 hover:text-[#0B1F3A] hover:bg-[#F4F6FA] cursor-pointer"
+                className="w-7 h-7 rounded-lg flex items-center justify-center text-slate-400 hover:text-[#1E265C] hover:bg-[#FFF9E9] cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -56,9 +56,9 @@ export const FloatingContact: React.FC = () => {
 
             <a
               href={`tel:${STORE_INFO.phoneLandlineRaw}`}
-              className="flex items-center gap-3 p-2.5 rounded-xl bg-[#F4F6FA] border border-[#E0E5EE] text-[#0B1F3A] hover:border-[#C9A14A] transition-colors"
+              className="flex items-center gap-3 p-2.5 rounded-xl bg-[#FFF9E9] border border-[#E0D3BF] text-[#1E265C] hover:border-[#FDB913] transition-colors"
             >
-              <span className="w-9 h-9 rounded-lg bg-[#0B1F3A] text-[#E2C275] flex items-center justify-center shrink-0">
+              <span className="w-9 h-9 rounded-lg bg-[#1E265C] text-[#FDB913] flex items-center justify-center shrink-0">
                 <Phone className="w-4 h-4" />
               </span>
               <div>
@@ -73,14 +73,14 @@ export const FloatingContact: React.FC = () => {
               href={STORE_INFO.instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-3 p-2.5 rounded-xl bg-[#F7F8FA] border border-[#E0E5EE] text-[#0B1F3A] hover:border-[#C9A14A] transition-colors"
+              className="flex items-center gap-3 p-2.5 rounded-xl bg-[#FFF9E9] border border-[#E0D3BF] text-[#1E265C] hover:border-[#FDB913] transition-colors"
             >
-              <span className="w-9 h-9 rounded-lg bg-[#C9A14A] text-white flex items-center justify-center shrink-0">
+              <span className="w-9 h-9 rounded-lg bg-[#FDB913] text-[#1E265C] flex items-center justify-center shrink-0">
                 <Instagram className="w-4 h-4" />
               </span>
               <div>
                 <p className="text-xs font-semibold">صفحه اینستاگرام</p>
-                <p className="text-[11px] text-[#8F6714] font-medium mt-0.5" dir="ltr">
+                <p className="text-[11px] text-[#9A6A00] font-medium mt-0.5" dir="ltr">
                   {STORE_INFO.instagramHandle}
                 </p>
               </div>
@@ -106,7 +106,7 @@ export const FloatingContact: React.FC = () => {
             aria-label="تماس و پشتیبانی تلفنی"
             aria-expanded={expanded}
             title="مشاوره و تماس"
-            className="w-11 h-11 rounded-full bg-[#0B1F3A] border border-[#C9A14A]/65 text-[#E2C275] shadow-lg shadow-[#0B1F3A]/25 hover:bg-[#112A4C] flex items-center justify-center transition-transform hover:-translate-y-0.5 active:scale-95 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#C9A14A]"
+            className="w-11 h-11 rounded-full bg-[#1E265C] border border-[#FDB913]/65 text-[#FDB913] shadow-lg shadow-[#1E265C]/25 hover:bg-[#263070] flex items-center justify-center transition-transform hover:-translate-y-0.5 active:scale-95 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#FDB913]"
           >
             <Phone className="w-4 h-4" strokeWidth={2.1} />
           </button>

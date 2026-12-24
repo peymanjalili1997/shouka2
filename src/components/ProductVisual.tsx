@@ -33,10 +33,10 @@ export const ProductVisual: React.FC<ProductVisualProps> = ({
     <div
       role="img"
       aria-label={alt}
-      className={`w-full h-full flex flex-col items-center justify-center bg-[#F4F6FA] text-[#C9A14A] ${className}`}
+      className={`w-full h-full flex flex-col items-center justify-center bg-[#FFF9E9] text-[#FDB913] ${className}`}
     >
       <Gem className="w-10 h-10" strokeWidth={1.5} />
-      <span className="mt-1.5 text-[10px] font-semibold tracking-[0.2em] uppercase text-[#0B1F3A]/45">
+      <span className="mt-1.5 text-[10px] font-semibold tracking-[0.2em] uppercase text-[#1E265C]/45">
         SHOUCKA
       </span>
     </div>
@@ -64,9 +64,9 @@ export const ArticleVisual: React.FC<ArticleVisualProps> = ({ article, className
     <div
       role="img"
       aria-label={article.title}
-      className={`w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-[#F4F6FA] to-[#E6ECF5] text-[#0B1F3A] ${className}`}
+      className={`w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-[#FFF9E9] to-[#F2E6CD] text-[#1E265C] ${className}`}
     >
-      <Sparkles className="w-9 h-9 text-[#C9A14A]" strokeWidth={1.6} />
+      <Sparkles className="w-9 h-9 text-[#FDB913]" strokeWidth={1.6} />
       <span className="mt-2 text-xs font-bold">{article.category}</span>
     </div>
   );

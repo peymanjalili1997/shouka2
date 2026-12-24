@@ -51,24 +51,24 @@
 @theme {
   --font-sans: "IRANYekan", "Vazirmatn", ui-sans-serif, system-ui, sans-serif;
   --font-display: "IRANYekan", "Lalezar", "Vazirmatn", ui-sans-serif, system-ui, sans-serif;
-  --color-navy-950: #071426;
-  --color-navy-900: #0B1F3A;
-  --color-navy-800: #112A4C;
-  --color-navy-700: #1B3B66;
-  --color-navy-600: #295082;
-  --color-navy-100: #E6ECF5;
-  --color-navy-50: #F4F6FA;
-  --color-gold-50: #FBF8EF;
-  --color-gold-100: #F4ECD4;
-  --color-gold-200: #E9D9AA;
-  --color-gold-300: #DFC27D;
-  --color-gold-400: #D1A94E;
-  --color-gold-500: #B88928;
-  --color-gold-600: #8F6714;
-  --color-gold-700: #6E4E0E;
-  --color-stone-50: #F7F8FA;
-  --color-stone-100: #EEF1F6;
-  --color-stone-200: #E0E5EE;
+  --color-navy-950: #141A42;
+  --color-navy-900: #1E265C;
+  --color-navy-800: #263070;
+  --color-navy-700: #303C82;
+  --color-navy-600: #3B4994;
+  --color-navy-100: #F2E6CD;
+  --color-navy-50: #FFF9E9;
+  --color-gold-50: #FFF9E9;
+  --color-gold-100: #F6E9C8;
+  --color-gold-200: #D7BA98;
+  --color-gold-300: #FFCA42;
+  --color-gold-400: #FDB913;
+  --color-gold-500: #FDB913;
+  --color-gold-600: #9A6A00;
+  --color-gold-700: #7E5600;
+  --color-stone-50: #FFF9E9;
+  --color-stone-100: #F6EEDB;
+  --color-stone-200: #D7BA98;
 }
 
 @layer base {
@@ -79,8 +79,8 @@
   }
 
   body {
-    background-color: #FFFFFF;
-    color: #0B1F3A;
+    background-color: #FBFFFF;
+    color: #1E265C;
     overflow-x: hidden;
   }
 }

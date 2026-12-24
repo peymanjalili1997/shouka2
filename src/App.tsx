@@ -426,7 +426,7 @@ export default function App() {
   );
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-[#0B1F3A] pb-[72px] md:pb-0">
+    <div className="min-h-screen flex flex-col bg-white text-[#1E265C] pb-[72px] md:pb-0">
       <HeaderAndMobileNav
         currentPage={currentPage}
         cartCount={cartCount}
@@ -587,16 +587,16 @@ export default function App() {
       </main>
 
       {/* Footer adapted from Woodmart Jewelry reference: clean light band + floating white 3-column contact strip */}
-      <footer id="site-footer" className="relative bg-[#F5F7FA] border-t border-[#E5E8EE] mt-12 overflow-hidden">
-        <OrnamentalMandala className="hidden lg:block absolute -top-24 -right-28 w-[290px] h-[290px] text-[#C9A14A]/20" />
-        <OrnamentalMandala className="hidden lg:block absolute -top-24 -left-28 w-[290px] h-[290px] text-[#0B1F3A]/10" />
+      <footer id="site-footer" className="relative bg-[#FFF9E9] border-t border-[#E8DEC9] mt-12 overflow-hidden">
+        <OrnamentalMandala className="hidden lg:block absolute -top-24 -right-28 w-[290px] h-[290px] text-[#FDB913]/20" />
+        <OrnamentalMandala className="hidden lg:block absolute -top-24 -left-28 w-[290px] h-[290px] text-[#1E265C]/10" />
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 md:px-6 pt-12 pb-8">
           <div className="text-center mb-10">
             <button
               type="button"
               onClick={() => navigate('home')}
-              className="inline-flex items-center justify-center cursor-pointer focus-visible:outline-2 focus-visible:outline-[#C9A14A] rounded-xl"
+              className="inline-flex items-center justify-center cursor-pointer focus-visible:outline-2 focus-visible:outline-[#FDB913] rounded-xl"
             >
               <ShouckaLogo />
             </button>
@@ -605,30 +605,30 @@ export default function App() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 pb-10">
             {/* Important Links */}
             <div className="lg:col-span-2 space-y-3">
-              <h3 className="text-sm font-extrabold text-[#0B1F3A]">لینک‌های مهم</h3>
+              <h3 className="text-sm font-extrabold text-[#1E265C]">لینک‌های مهم</h3>
               <ul className="space-y-2 text-xs text-slate-600">
                 <li>
-                  <button type="button" onClick={() => navigate('home')} className="hover:text-[#8F6714] cursor-pointer">
+                  <button type="button" onClick={() => navigate('home')} className="hover:text-[#9A6A00] cursor-pointer">
                     صفحه اصلی
                   </button>
                 </li>
                 <li>
-                  <button type="button" onClick={() => navigate('shop')} className="hover:text-[#8F6714] cursor-pointer">
+                  <button type="button" onClick={() => navigate('shop')} className="hover:text-[#9A6A00] cursor-pointer">
                     فروشگاه
                   </button>
                 </li>
                 <li>
-                  <button type="button" onClick={() => navigate('articles')} className="hover:text-[#8F6714] cursor-pointer">
+                  <button type="button" onClick={() => navigate('articles')} className="hover:text-[#9A6A00] cursor-pointer">
                     مجله شوکا
                   </button>
                 </li>
                 <li>
-                  <button type="button" onClick={() => navigate('about')} className="hover:text-[#8F6714] cursor-pointer">
+                  <button type="button" onClick={() => navigate('about')} className="hover:text-[#9A6A00] cursor-pointer">
                     درباره ما
                   </button>
                 </li>
                 <li>
-                  <button type="button" onClick={() => navigate('contact')} className="hover:text-[#8F6714] cursor-pointer">
+                  <button type="button" onClick={() => navigate('contact')} className="hover:text-[#9A6A00] cursor-pointer">
                     تماس با ما
                   </button>
                 </li>
@@ -637,30 +637,30 @@ export default function App() {
 
             {/* Categories */}
             <div className="lg:col-span-2 space-y-3">
-              <h3 className="text-sm font-extrabold text-[#0B1F3A]">دسته‌بندی‌ها</h3>
+              <h3 className="text-sm font-extrabold text-[#1E265C]">دسته‌بندی‌ها</h3>
               <ul className="space-y-2 text-xs text-slate-600">
                 <li>
-                  <button type="button" onClick={() => navigate('shop', { category: 'bracelets' })} className="hover:text-[#8F6714] cursor-pointer">
+                  <button type="button" onClick={() => navigate('shop', { category: 'bracelets' })} className="hover:text-[#9A6A00] cursor-pointer">
                     دستبند سنگی
                   </button>
                 </li>
                 <li>
-                  <button type="button" onClick={() => navigate('shop', { category: 'rings' })} className="hover:text-[#8F6714] cursor-pointer">
+                  <button type="button" onClick={() => navigate('shop', { category: 'rings' })} className="hover:text-[#9A6A00] cursor-pointer">
                     انگشتر و مروارید
                   </button>
                 </li>
                 <li>
-                  <button type="button" onClick={() => navigate('shop', { category: 'earrings' })} className="hover:text-[#8F6714] cursor-pointer">
+                  <button type="button" onClick={() => navigate('shop', { category: 'earrings' })} className="hover:text-[#9A6A00] cursor-pointer">
                     گوشواره
                   </button>
                 </li>
                 <li>
-                  <button type="button" onClick={() => navigate('shop', { category: 'necklaces' })} className="hover:text-[#8F6714] cursor-pointer">
+                  <button type="button" onClick={() => navigate('shop', { category: 'necklaces' })} className="hover:text-[#9A6A00] cursor-pointer">
                     گردنبند و مدال
                   </button>
                 </li>
                 <li>
-                  <button type="button" onClick={() => navigate('shop', { category: 'sets' })} className="hover:text-[#8F6714] cursor-pointer">
+                  <button type="button" onClick={() => navigate('shop', { category: 'sets' })} className="hover:text-[#9A6A00] cursor-pointer">
                     ست و کارت هدیه
                   </button>
                 </li>
@@ -672,11 +672,11 @@ export default function App() {
               <p className="text-xs text-slate-600 leading-7">
                 {STORE_INFO.aboutSummary}
               </p>
-              <div className="flex flex-wrap items-center justify-start lg:justify-center gap-2 pt-1 text-[11px] font-semibold text-[#0B1F3A]">
-                <span className="px-3 py-1 rounded-full bg-white border border-[#E5E8EE]">
+              <div className="flex flex-wrap items-center justify-start lg:justify-center gap-2 pt-1 text-[11px] font-semibold text-[#1E265C]">
+                <span className="px-3 py-1 rounded-full bg-white border border-[#E8DEC9]">
                   تضمین اصالت سنگ طبیعی
                 </span>
-                <span className="px-3 py-1 rounded-full bg-white border border-[#E5E8EE]">
+                <span className="px-3 py-1 rounded-full bg-white border border-[#E8DEC9]">
                   ۷ روز ضمانت بازگشت
                 </span>
               </div>
@@ -684,7 +684,7 @@ export default function App() {
 
             {/* Newsletter & Social */}
             <div className="lg:col-span-4 space-y-3.5">
-              <h3 className="text-sm font-extrabold text-[#0B1F3A]">خبرنامه</h3>
+              <h3 className="text-sm font-extrabold text-[#1E265C]">خبرنامه</h3>
               <p className="text-xs text-slate-500 leading-6">
                 آخرین اخبار، کالکشن‌های جدید و تخفیف‌های شوکا از طریق ایمیل برای شما ارسال خواهد شد.
               </p>
@@ -714,11 +714,11 @@ export default function App() {
                     if (newsletterStatus !== 'idle') setNewsletterStatus('idle');
                   }}
                   placeholder="your@email.com"
-                  className="flex-1 h-10 px-4 rounded-full bg-white border border-[#E0E5EE] text-xs text-[#0B1F3A] focus:outline-none focus:border-[#C9A14A]"
+                  className="flex-1 h-10 px-4 rounded-full bg-white border border-[#E0D3BF] text-xs text-[#1E265C] focus:outline-none focus:border-[#FDB913]"
                 />
                 <button
                   type="submit"
-                  className="h-10 px-5 rounded-full bg-[#0B1F3A] hover:bg-[#112A4C] text-[#E2C275] text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer shrink-0 transition-colors"
+                  className="h-10 px-5 rounded-full bg-[#1E265C] hover:bg-[#263070] text-[#FDB913] text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer shrink-0 transition-colors"
                 >
                   <span>عضویت</span>
                   <Send className="w-3.5 h-3.5" />
@@ -732,27 +732,27 @@ export default function App() {
               )}
 
               <div className="pt-2 flex items-center gap-3 text-slate-600">
-                <span className="text-xs font-bold text-[#0B1F3A]">شبکه‌های اجتماعی:</span>
+                <span className="text-xs font-bold text-[#1E265C]">شبکه‌های اجتماعی:</span>
                 <a
                   href={STORE_INFO.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="اینستاگرام شوکا"
-                  className="w-8 h-8 rounded-full bg-white border border-[#E0E5EE] hover:border-[#C9A14A] hover:text-[#8F6714] flex items-center justify-center transition-colors"
+                  className="w-8 h-8 rounded-full bg-white border border-[#E0D3BF] hover:border-[#FDB913] hover:text-[#9A6A00] flex items-center justify-center transition-colors"
                 >
                   <Instagram className="w-4 h-4" />
                 </a>
                 <a
                   href={`mailto:${STORE_INFO.email}`}
                   aria-label="ایمیل شوکا"
-                  className="w-8 h-8 rounded-full bg-white border border-[#E0E5EE] hover:border-[#C9A14A] hover:text-[#8F6714] flex items-center justify-center transition-colors"
+                  className="w-8 h-8 rounded-full bg-white border border-[#E0D3BF] hover:border-[#FDB913] hover:text-[#9A6A00] flex items-center justify-center transition-colors"
                 >
                   <Mail className="w-4 h-4" />
                 </a>
                 <a
                   href={`tel:${STORE_INFO.phoneLandlineRaw}`}
                   aria-label="تماس تلفنی شوکا"
-                  className="w-8 h-8 rounded-full bg-white border border-[#E0E5EE] hover:border-[#C9A14A] hover:text-[#8F6714] flex items-center justify-center transition-colors"
+                  className="w-8 h-8 rounded-full bg-white border border-[#E0D3BF] hover:border-[#FDB913] hover:text-[#9A6A00] flex items-center justify-center transition-colors"
                 >
                   <Phone className="w-4 h-4" />
                 </a>
@@ -761,29 +761,29 @@ export default function App() {
           </div>
 
           {/* Floating White 3-Column Contact Pill Strip (Signature Woodmart Jewelry Footer Detail) */}
-          <div className="rounded-3xl bg-white border border-[#E5E8EE] shadow-[0_14px_34px_-22px_rgba(11,31,58,0.18)] grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x md:divide-x-reverse divide-[#E5E8EE] p-5 md:p-6 gap-4 md:gap-0">
+          <div className="rounded-3xl bg-white border border-[#E8DEC9] shadow-[0_14px_34px_-22px_rgba(30,38,92,0.18)] grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x md:divide-x-reverse divide-[#E8DEC9] p-5 md:p-6 gap-4 md:gap-0">
             <div className="flex items-center justify-start md:justify-center gap-3 md:pl-4">
-              <span className="w-10 h-10 rounded-full bg-[#0B1F3A] text-[#E2C275] flex items-center justify-center shrink-0">
+              <span className="w-10 h-10 rounded-full bg-[#1E265C] text-[#FDB913] flex items-center justify-center shrink-0">
                 <MapPin className="w-4 h-4" />
               </span>
               <div className="text-xs text-slate-600">
-                <p className="font-bold text-[#0B1F3A]">نشانی دفتر مرکزی</p>
+                <p className="font-bold text-[#1E265C]">نشانی دفتر مرکزی</p>
                 <p className="mt-0.5 leading-snug">{STORE_INFO.address}</p>
               </div>
             </div>
 
             <div className="flex items-center justify-start md:justify-center gap-3 pt-4 md:pt-0 md:px-4">
-              <span className="w-10 h-10 rounded-full bg-[#0B1F3A] text-[#E2C275] flex items-center justify-center shrink-0">
+              <span className="w-10 h-10 rounded-full bg-[#1E265C] text-[#FDB913] flex items-center justify-center shrink-0">
                 <Phone className="w-4 h-4" />
               </span>
               <div className="text-xs text-slate-600">
-                <p className="font-bold text-[#0B1F3A]">شماره تماس</p>
+                <p className="font-bold text-[#1E265C]">شماره تماس</p>
                 <p className="mt-0.5 tabular-nums flex items-center gap-2">
-                  <a href={`tel:${STORE_INFO.phoneLandlineRaw}`} dir="ltr" className="hover:text-[#8F6714] font-semibold">
+                  <a href={`tel:${STORE_INFO.phoneLandlineRaw}`} dir="ltr" className="hover:text-[#9A6A00] font-semibold">
                     {STORE_INFO.phoneLandlineDisplay}
                   </a>
                   <span className="text-slate-300">·</span>
-                  <a href={`tel:${STORE_INFO.phoneMobilePrimaryRaw}`} dir="ltr" className="hover:text-[#8F6714] font-semibold">
+                  <a href={`tel:${STORE_INFO.phoneMobilePrimaryRaw}`} dir="ltr" className="hover:text-[#9A6A00] font-semibold">
                     {STORE_INFO.phoneMobilePrimaryDisplay}
                   </a>
                 </p>
@@ -791,11 +791,11 @@ export default function App() {
             </div>
 
             <div className="flex items-center justify-start md:justify-center gap-3 pt-4 md:pt-0 md:pr-4">
-              <span className="w-10 h-10 rounded-full bg-[#0B1F3A] text-[#E2C275] flex items-center justify-center shrink-0">
+              <span className="w-10 h-10 rounded-full bg-[#1E265C] text-[#FDB913] flex items-center justify-center shrink-0">
                 <Clock className="w-4 h-4" />
               </span>
               <div className="text-xs text-slate-600">
-                <p className="font-bold text-[#0B1F3A]">ساعت کاری</p>
+                <p className="font-bold text-[#1E265C]">ساعت کاری</p>
                 <p className="mt-0.5">{STORE_INFO.hours}</p>
               </div>
             </div>
@@ -813,10 +813,10 @@ export default function App() {
         <div
           role="status"
           aria-live="polite"
-          className="fixed top-16 md:top-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-[#0B1F3A] border border-[#C9A14A]/40 text-white text-xs font-medium shadow-xl inline-flex items-center gap-3 animate-sheet-up max-w-[92vw]"
+          className="fixed top-16 md:top-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-[#1E265C] border border-[#FDB913]/40 text-white text-xs font-medium shadow-xl inline-flex items-center gap-3 animate-sheet-up max-w-[92vw]"
         >
           <span className="inline-flex items-center gap-2">
-            <CheckCircle2 className="w-4 h-4 text-[#E2C275] shrink-0" />
+            <CheckCircle2 className="w-4 h-4 text-[#FDB913] shrink-0" />
             <span>{toast.msg}</span>
           </span>
           {toast.withCartLink && (
@@ -826,7 +826,7 @@ export default function App() {
                 setToast(null);
                 navigate('cart');
               }}
-              className="px-3 py-1 rounded-full bg-[#C9A14A] hover:bg-[#B88928] text-white text-[11px] font-bold whitespace-nowrap cursor-pointer"
+              className="px-3 py-1 rounded-full bg-[#FDB913] hover:bg-[#E5A408] text-[#1E265C] text-[11px] font-bold whitespace-nowrap cursor-pointer"
             >
               مشاهده سبد خرید
             </button>

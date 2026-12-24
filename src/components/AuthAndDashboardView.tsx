@@ -162,15 +162,15 @@ export const AuthAndDashboardView: React.FC<AuthAndDashboardViewProps> = ({
 
     return (
       <div className="max-w-xl mx-auto px-4 py-8 md:py-14">
-        <div className="bg-white border border-[#DCE2EC] rounded-3xl p-6 sm:p-9 shadow-[0_20px_50px_-24px_rgba(117,83,18,0.14)] space-y-6">
+        <div className="bg-white border border-[#DDD0BE] rounded-3xl p-6 sm:p-9 shadow-[0_20px_50px_-24px_rgba(117,83,18,0.14)] space-y-6">
           <div className="text-center">
-            <h1 className="font-display text-2xl sm:text-3xl text-[#0B1F3A]">
+            <h1 className="font-display text-2xl sm:text-3xl text-[#1E265C]">
               حساب کاربری شوکا
             </h1>
           </div>
 
           {/* Auth Tabs */}
-          <div className="grid grid-cols-2 gap-1.5 p-1.5 rounded-2xl bg-[#E6ECF5]">
+          <div className="grid grid-cols-2 gap-1.5 p-1.5 rounded-2xl bg-[#F2E6CD]">
             <button
               type="button"
               onClick={() => {
@@ -178,7 +178,7 @@ export const AuthAndDashboardView: React.FC<AuthAndDashboardViewProps> = ({
                 setAuthError(null);
               }}
               className={`min-h-[42px] rounded-xl text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer ${
-                authMode === 'login' ? 'bg-white text-[#0B1F3A] shadow-xs' : 'text-zinc-600'
+                authMode === 'login' ? 'bg-white text-[#1E265C] shadow-xs' : 'text-zinc-600'
               }`}
             >
               <LogIn className="w-4 h-4" />
@@ -191,7 +191,7 @@ export const AuthAndDashboardView: React.FC<AuthAndDashboardViewProps> = ({
                 setAuthError(null);
               }}
               className={`min-h-[42px] rounded-xl text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer ${
-                authMode === 'register' ? 'bg-white text-[#0B1F3A] shadow-xs' : 'text-zinc-600'
+                authMode === 'register' ? 'bg-white text-[#1E265C] shadow-xs' : 'text-zinc-600'
               }`}
             >
               <UserPlus className="w-4 h-4" />
@@ -218,7 +218,7 @@ export const AuthAndDashboardView: React.FC<AuthAndDashboardViewProps> = ({
                   onChange={(e) => setLoginId(e.target.value)}
                   placeholder="09123456789 یا email@example.com"
                   dir="ltr"
-                  className="w-full h-11 px-3.5 rounded-xl bg-[#FCFAF7] border border-[#DCE2EC] text-sm text-left focus:outline-none focus:border-[#C9A14A]"
+                  className="w-full h-11 px-3.5 rounded-xl bg-[#FFF9E9] border border-[#DDD0BE] text-sm text-left focus:outline-none focus:border-[#FDB913]"
                 />
               </div>
 
@@ -234,7 +234,7 @@ export const AuthAndDashboardView: React.FC<AuthAndDashboardViewProps> = ({
                     onChange={(e) => setLoginPass(e.target.value)}
                     placeholder="••••••"
                     dir="ltr"
-                    className="w-full h-11 px-3.5 pl-11 rounded-xl bg-[#FCFAF7] border border-[#DCE2EC] text-sm text-left focus:outline-none focus:border-[#C9A14A]"
+                    className="w-full h-11 px-3.5 pl-11 rounded-xl bg-[#FFF9E9] border border-[#DDD0BE] text-sm text-left focus:outline-none focus:border-[#FDB913]"
                   />
                   <button
                     type="button"
@@ -250,7 +250,7 @@ export const AuthAndDashboardView: React.FC<AuthAndDashboardViewProps> = ({
               <button
                 type="submit"
                 disabled={authLoading}
-                className="w-full min-h-[46px] rounded-xl bg-[#0B1F3A] hover:bg-[#112A4C] text-white text-sm font-semibold cursor-pointer disabled:opacity-60"
+                className="w-full min-h-[46px] rounded-xl bg-[#1E265C] hover:bg-[#263070] text-white text-sm font-semibold cursor-pointer disabled:opacity-60"
               >
                 {authLoading ? 'در حال ورود...' : 'ورود به پنل کاربری'}
               </button>
@@ -267,7 +267,7 @@ export const AuthAndDashboardView: React.FC<AuthAndDashboardViewProps> = ({
                   value={regName}
                   onChange={(e) => setRegName(e.target.value)}
                   placeholder="مثلاً سهراب سپهری"
-                  className="w-full h-11 px-3.5 rounded-xl bg-[#FCFAF7] border border-[#DCE2EC] text-sm focus:outline-none focus:border-[#C9A14A]"
+                  className="w-full h-11 px-3.5 rounded-xl bg-[#FFF9E9] border border-[#DDD0BE] text-sm focus:outline-none focus:border-[#FDB913]"
                 />
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -282,7 +282,7 @@ export const AuthAndDashboardView: React.FC<AuthAndDashboardViewProps> = ({
                     onChange={(e) => setRegPhone(e.target.value)}
                     placeholder="09123456789"
                     dir="ltr"
-                    className="w-full h-11 px-3.5 rounded-xl bg-[#FCFAF7] border border-[#DCE2EC] text-sm text-left focus:outline-none focus:border-[#C9A14A]"
+                    className="w-full h-11 px-3.5 rounded-xl bg-[#FFF9E9] border border-[#DDD0BE] text-sm text-left focus:outline-none focus:border-[#FDB913]"
                   />
                 </div>
                 <div>
@@ -296,7 +296,7 @@ export const AuthAndDashboardView: React.FC<AuthAndDashboardViewProps> = ({
                     onChange={(e) => setRegEmail(e.target.value)}
                     placeholder="name@example.com"
                     dir="ltr"
-                    className="w-full h-11 px-3.5 rounded-xl bg-[#FCFAF7] border border-[#DCE2EC] text-sm text-left focus:outline-none focus:border-[#C9A14A]"
+                    className="w-full h-11 px-3.5 rounded-xl bg-[#FFF9E9] border border-[#DDD0BE] text-sm text-left focus:outline-none focus:border-[#FDB913]"
                   />
                 </div>
               </div>
@@ -311,14 +311,14 @@ export const AuthAndDashboardView: React.FC<AuthAndDashboardViewProps> = ({
                   onChange={(e) => setRegPass(e.target.value)}
                   placeholder="••••••"
                   dir="ltr"
-                  className="w-full h-11 px-3.5 rounded-xl bg-[#FCFAF7] border border-[#DCE2EC] text-sm text-left focus:outline-none focus:border-[#C9A14A]"
+                  className="w-full h-11 px-3.5 rounded-xl bg-[#FFF9E9] border border-[#DDD0BE] text-sm text-left focus:outline-none focus:border-[#FDB913]"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={authLoading}
-                className="w-full min-h-[46px] rounded-xl bg-[#0B1F3A] hover:bg-[#112A4C] text-white text-sm font-semibold cursor-pointer disabled:opacity-60"
+                className="w-full min-h-[46px] rounded-xl bg-[#1E265C] hover:bg-[#263070] text-white text-sm font-semibold cursor-pointer disabled:opacity-60"
               >
                 {authLoading ? 'در حال ثبت‌نام...' : 'ایجاد حساب کاربری'}
               </button>
@@ -326,11 +326,11 @@ export const AuthAndDashboardView: React.FC<AuthAndDashboardViewProps> = ({
           )}
 
           {/* Quick Demo User Entry */}
-          <div className="pt-4 border-t border-[#E6ECF5]">
+          <div className="pt-4 border-t border-[#F2E6CD]">
             <button
               type="button"
               onClick={onDemoLogin}
-              className="w-full min-h-[44px] rounded-xl bg-[#F4F6FA] border border-[#E2C275] hover:bg-[#F8F1DE] text-[#8F6714] text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+              className="w-full min-h-[44px] rounded-xl bg-[#FFF9E9] border border-[#FDB913] hover:bg-[#F8F1DE] text-[#9A6A00] text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
             >
               <UserCheck className="w-4 h-4" />
               <span>ورود سریع با حساب آزمایشی (نگار تهرانی)</span>
@@ -432,23 +432,23 @@ export const AuthAndDashboardView: React.FC<AuthAndDashboardViewProps> = ({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Sidebar (Desktop) & Tab Scroller (Mobile) */}
         <aside className="lg:col-span-3 space-y-4 lg:sticky lg:top-24">
-          <div className="p-5 rounded-3xl bg-white border border-[#DCE2EC] space-y-4">
+          <div className="p-5 rounded-3xl bg-white border border-[#DDD0BE] space-y-4">
             <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#CFA649] to-[#8F6714] text-white font-bold text-lg flex items-center justify-center shrink-0">
+              <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#CFA649] to-[#9A6A00] text-white font-bold text-lg flex items-center justify-center shrink-0">
                 {user.name.slice(0, 1)}
               </div>
               <div className="min-w-0">
-                <h1 className="text-base font-bold text-[#0B1F3A] truncate">{user.name}</h1>
+                <h1 className="text-base font-bold text-[#1E265C] truncate">{user.name}</h1>
                 <p className="text-xs text-zinc-500 tabular-nums mt-0.5">{toPersianDigits(user.phone)}</p>
               </div>
             </div>
 
-            <div className="pt-3 border-t border-[#E6ECF5] flex items-center justify-between text-xs">
+            <div className="pt-3 border-t border-[#F2E6CD] flex items-center justify-between text-xs">
               <span className="text-zinc-500 inline-flex items-center gap-1">
-                <Award className="w-3.5 h-3.5 text-[#C9A14A]" />
+                <Award className="w-3.5 h-3.5 text-[#FDB913]" />
                 باشگاه {user.tier}
               </span>
-              <span className="font-bold text-[#8F6714] tabular-nums">
+              <span className="font-bold text-[#9A6A00] tabular-nums">
                 {toPersianDigits(user.clubPoints)} امتیاز
               </span>
             </div>
@@ -457,7 +457,7 @@ export const AuthAndDashboardView: React.FC<AuthAndDashboardViewProps> = ({
           {/* Navigation Menu */}
           <nav
             aria-label="منوی پنل کاربری"
-            className="flex lg:flex-col gap-1.5 overflow-x-auto no-scrollbar p-1.5 lg:p-2 rounded-2xl bg-white border border-[#DCE2EC]"
+            className="flex lg:flex-col gap-1.5 overflow-x-auto no-scrollbar p-1.5 lg:p-2 rounded-2xl bg-white border border-[#DDD0BE]"
           >
             {tabs.map((tab) => {
               const active = activeTab === tab.id;
@@ -468,11 +468,11 @@ export const AuthAndDashboardView: React.FC<AuthAndDashboardViewProps> = ({
                   onClick={() => handleTabChange(tab.id)}
                   className={`min-h-[44px] px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium inline-flex items-center gap-2.5 whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                     active
-                      ? 'bg-[#F4F6FA] text-[#8F6714] border border-[#E2C275] font-semibold'
-                      : 'text-zinc-600 hover:bg-[#FCFAF7] border border-transparent'
+                      ? 'bg-[#FFF9E9] text-[#9A6A00] border border-[#FDB913] font-semibold'
+                      : 'text-zinc-600 hover:bg-[#FFF9E9] border border-transparent'
                   }`}
                 >
-                  <span className={active ? 'text-[#C9A14A]' : 'text-zinc-400'}>{tab.icon}</span>
+                  <span className={active ? 'text-[#FDB913]' : 'text-zinc-400'}>{tab.icon}</span>
                   <span>{tab.label}</span>
                 </button>
               );
@@ -481,7 +481,7 @@ export const AuthAndDashboardView: React.FC<AuthAndDashboardViewProps> = ({
             <button
               type="button"
               onClick={onLogout}
-              className="min-h-[44px] px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium inline-flex items-center gap-2.5 text-red-700 hover:bg-red-50 whitespace-nowrap shrink-0 cursor-pointer lg:mt-2 lg:border-t lg:border-[#E6ECF5]"
+              className="min-h-[44px] px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium inline-flex items-center gap-2.5 text-red-700 hover:bg-red-50 whitespace-nowrap shrink-0 cursor-pointer lg:mt-2 lg:border-t lg:border-[#F2E6CD]"
             >
               <LogOut className="w-4 h-4" />
               <span>خروج از حساب</span>
@@ -494,41 +494,41 @@ export const AuthAndDashboardView: React.FC<AuthAndDashboardViewProps> = ({
           {activeTab === 'overview' && (
             <>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
-                <div className="p-4 sm:p-5 rounded-2xl bg-white border border-[#DCE2EC]">
+                <div className="p-4 sm:p-5 rounded-2xl bg-white border border-[#DDD0BE]">
                   <p className="text-xs text-zinc-500">سفارش‌های فعال</p>
-                  <p className="text-xl sm:text-2xl font-bold text-[#0B1F3A] mt-2 tabular-nums">
+                  <p className="text-xl sm:text-2xl font-bold text-[#1E265C] mt-2 tabular-nums">
                     {toPersianDigits(activeOrdersCount)}
                   </p>
                 </div>
-                <div className="p-4 sm:p-5 rounded-2xl bg-white border border-[#DCE2EC]">
+                <div className="p-4 sm:p-5 rounded-2xl bg-white border border-[#DDD0BE]">
                   <p className="text-xs text-zinc-500">کل سفارش‌ها</p>
-                  <p className="text-xl sm:text-2xl font-bold text-[#0B1F3A] mt-2 tabular-nums">
+                  <p className="text-xl sm:text-2xl font-bold text-[#1E265C] mt-2 tabular-nums">
                     {toPersianDigits(user.orders.length)}
                   </p>
                 </div>
-                <div className="p-4 sm:p-5 rounded-2xl bg-white border border-[#DCE2EC]">
+                <div className="p-4 sm:p-5 rounded-2xl bg-white border border-[#DDD0BE]">
                   <p className="text-xs text-zinc-500">مجموع خرید</p>
-                  <p className="text-lg sm:text-2xl font-bold text-[#0B1F3A] mt-2 tabular-nums">
+                  <p className="text-lg sm:text-2xl font-bold text-[#1E265C] mt-2 tabular-nums">
                     {toPersianDigits(totalSpent.toLocaleString('fa-IR'))}{' '}
                     <span className="text-xs font-normal text-zinc-500">تومان</span>
                   </p>
                 </div>
-                <div className="p-4 sm:p-5 rounded-2xl bg-white border border-[#DCE2EC]">
+                <div className="p-4 sm:p-5 rounded-2xl bg-white border border-[#DDD0BE]">
                   <p className="text-xs text-zinc-500">امتیاز باشگاه</p>
-                  <p className="text-xl sm:text-2xl font-bold text-[#8F6714] mt-2 tabular-nums">
+                  <p className="text-xl sm:text-2xl font-bold text-[#9A6A00] mt-2 tabular-nums">
                     {toPersianDigits(user.clubPoints)}
                   </p>
                 </div>
               </div>
 
               {/* Latest Order Tracking */}
-              <div className="p-6 rounded-3xl bg-white border border-[#DCE2EC] space-y-4">
+              <div className="p-6 rounded-3xl bg-white border border-[#DDD0BE] space-y-4">
                 <div className="flex items-center justify-between">
-                  <h2 className="text-base font-bold text-[#0B1F3A]">آخرین سفارش ثبت‌شده</h2>
+                  <h2 className="text-base font-bold text-[#1E265C]">آخرین سفارش ثبت‌شده</h2>
                   <button
                     type="button"
                     onClick={() => handleTabChange('orders')}
-                    className="text-xs font-semibold text-[#8F6714] cursor-pointer"
+                    className="text-xs font-semibold text-[#9A6A00] cursor-pointer"
                   >
                     مشاهده همه سفارش‌ها
                   </button>
@@ -539,13 +539,13 @@ export const AuthAndDashboardView: React.FC<AuthAndDashboardViewProps> = ({
                     هنوز سفارشی ثبت نکرده‌اید. اولین خرید خود را از فروشگاه شروع کنید.
                   </p>
                 ) : (
-                  <div className="p-4 rounded-2xl bg-[#FCFAF7] border border-[#DCE2EC] space-y-4">
+                  <div className="p-4 rounded-2xl bg-[#FFF9E9] border border-[#DDD0BE] space-y-4">
                     <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                      <span className="font-bold text-[#0B1F3A] tabular-nums">
+                      <span className="font-bold text-[#1E265C] tabular-nums">
                         کد سفارش: {user.orders[0].code}
                       </span>
                       <span className="text-zinc-500">{user.orders[0].createdAt}</span>
-                      <span className="font-semibold text-[#8F6714]">
+                      <span className="font-semibold text-[#9A6A00]">
                         {statusLabel(user.orders[0].status)}
                       </span>
                     </div>
@@ -560,10 +560,10 @@ export const AuthAndDashboardView: React.FC<AuthAndDashboardViewProps> = ({
                           <div key={st} className="space-y-1.5">
                             <div
                               className={`h-1.5 rounded-full ${
-                                done ? 'bg-[#C9A14A]' : 'bg-[#DCE2EC]'
+                                done ? 'bg-[#FDB913]' : 'bg-[#DDD0BE]'
                               }`}
                             />
-                            <span className={done ? 'text-[#0B1F3A] font-medium' : 'text-zinc-400'}>
+                            <span className={done ? 'text-[#1E265C] font-medium' : 'text-zinc-400'}>
                               {st === 'processing'
                                 ? 'آماده‌سازی'
                                 : st === 'shipped'
@@ -581,9 +581,9 @@ export const AuthAndDashboardView: React.FC<AuthAndDashboardViewProps> = ({
           )}
 
           {activeTab === 'orders' && (
-            <div className="p-6 rounded-3xl bg-white border border-[#DCE2EC] space-y-5">
+            <div className="p-6 rounded-3xl bg-white border border-[#DDD0BE] space-y-5">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <h2 className="text-lg font-bold text-[#0B1F3A]">تاریخچه سفارش‌های من</h2>
+                <h2 className="text-lg font-bold text-[#1E265C]">تاریخچه سفارش‌های من</h2>
                 <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
                   {(
                     [
@@ -599,8 +599,8 @@ export const AuthAndDashboardView: React.FC<AuthAndDashboardViewProps> = ({
                       onClick={() => setOrderFilter(f.id)}
                       className={`px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer whitespace-nowrap ${
                         orderFilter === f.id
-                          ? 'bg-[#0B1F3A] text-white'
-                          : 'bg-[#E6ECF5] text-zinc-700'
+                          ? 'bg-[#1E265C] text-white'
+                          : 'bg-[#F2E6CD] text-zinc-700'
                       }`}
                     >
                       {f.label}
@@ -618,15 +618,15 @@ export const AuthAndDashboardView: React.FC<AuthAndDashboardViewProps> = ({
                   {filteredOrders.map((order) => (
                     <div
                       key={order.id}
-                      className="p-4 sm:p-5 rounded-2xl bg-[#FCFAF7] border border-[#DCE2EC] space-y-3"
+                      className="p-4 sm:p-5 rounded-2xl bg-[#FFF9E9] border border-[#DDD0BE] space-y-3"
                     >
-                      <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#DCE2EC] text-xs">
+                      <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#DDD0BE] text-xs">
                         <div className="flex items-center gap-2">
-                          <span className="font-bold text-[#0B1F3A] tabular-nums">{order.code}</span>
+                          <span className="font-bold text-[#1E265C] tabular-nums">{order.code}</span>
                           <span aria-hidden="true">·</span>
                           <span className="text-zinc-500">{order.createdAt}</span>
                         </div>
-                        <span className="font-semibold text-[#8F6714]">
+                        <span className="font-semibold text-[#9A6A00]">
                           {statusLabel(order.status)}
                         </span>
                       </div>
@@ -637,20 +637,20 @@ export const AuthAndDashboardView: React.FC<AuthAndDashboardViewProps> = ({
                             <span className="text-zinc-800">
                               {item.name} ({item.colorName}) × {toPersianDigits(item.quantity)}
                             </span>
-                            <span className="font-medium text-[#0B1F3A] tabular-nums">
+                            <span className="font-medium text-[#1E265C] tabular-nums">
                               {formatToman(item.price * item.quantity)}
                             </span>
                           </div>
                         ))}
                       </div>
 
-                      <div className="pt-2 border-t border-[#DCE2EC] flex flex-wrap items-center justify-between gap-2 text-xs">
+                      <div className="pt-2 border-t border-[#DDD0BE] flex flex-wrap items-center justify-between gap-2 text-xs">
                         <span className="text-zinc-500">
                           ارسال به: {order.address.city}، {order.address.recipient}
                           {order.shippingMethodLabel ? ` · ${order.shippingMethodLabel}` : ''}
                           {order.deliveryDateLabel ? ` (${order.deliveryDateLabel})` : ''}
                         </span>
-                        <span className="font-bold text-[#0B1F3A] tabular-nums">
+                        <span className="font-bold text-[#1E265C] tabular-nums">
                           مجموع پرداختی: {formatToman(order.total)}
                         </span>
                       </div>
@@ -662,8 +662,8 @@ export const AuthAndDashboardView: React.FC<AuthAndDashboardViewProps> = ({
           )}
 
           {activeTab === 'wishlist' && (
-            <div className="p-6 rounded-3xl bg-white border border-[#DCE2EC] space-y-5">
-              <h2 className="text-lg font-bold text-[#0B1F3A]">کالاهای مورد علاقه</h2>
+            <div className="p-6 rounded-3xl bg-white border border-[#DDD0BE] space-y-5">
+              <h2 className="text-lg font-bold text-[#1E265C]">کالاهای مورد علاقه</h2>
               {wishlistProducts.length === 0 ? (
                 <p className="text-sm text-zinc-500 py-8 text-center">
                   لیست علاقه‌مندی‌های شما خالی است.
@@ -673,7 +673,7 @@ export const AuthAndDashboardView: React.FC<AuthAndDashboardViewProps> = ({
                   {wishlistProducts.map((p) => (
                     <div
                       key={p.id}
-                      className="p-4 rounded-2xl bg-[#FCFAF7] border border-[#DCE2EC] flex items-center gap-4"
+                      className="p-4 rounded-2xl bg-[#FFF9E9] border border-[#DDD0BE] flex items-center gap-4"
                     >
                       <button
                         type="button"
@@ -688,7 +688,7 @@ export const AuthAndDashboardView: React.FC<AuthAndDashboardViewProps> = ({
                           onClick={() => onSelectProduct(p.id)}
                           className="text-right block w-full cursor-pointer"
                         >
-                          <h3 className="text-sm font-semibold text-[#0B1F3A] truncate">{p.name}</h3>
+                          <h3 className="text-sm font-semibold text-[#1E265C] truncate">{p.name}</h3>
                         </button>
                         <p className="text-xs font-bold text-zinc-800 tabular-nums">
                           {formatToman(p.price)}
@@ -697,7 +697,7 @@ export const AuthAndDashboardView: React.FC<AuthAndDashboardViewProps> = ({
                           <button
                             type="button"
                             onClick={() => onQuickAdd(p)}
-                            className="px-3 py-1.5 rounded-lg bg-[#0B1F3A] text-white text-[11px] font-medium inline-flex items-center gap-1 cursor-pointer"
+                            className="px-3 py-1.5 rounded-lg bg-[#1E265C] text-white text-[11px] font-medium inline-flex items-center gap-1 cursor-pointer"
                           >
                             <ShoppingBag className="w-3 h-3" />
                             <span>خرید</span>
@@ -706,7 +706,7 @@ export const AuthAndDashboardView: React.FC<AuthAndDashboardViewProps> = ({
                             type="button"
                             onClick={() => onToggleWishlist(p.id)}
                             aria-label={`حذف ${p.name} از علاقه‌مندی`}
-                            className="px-2.5 py-1.5 rounded-lg border border-[#DCE2EC] text-[11px] text-zinc-600 hover:text-red-600 cursor-pointer"
+                            className="px-2.5 py-1.5 rounded-lg border border-[#DDD0BE] text-[11px] text-zinc-600 hover:text-red-600 cursor-pointer"
                           >
                             حذف
                           </button>
@@ -720,13 +720,13 @@ export const AuthAndDashboardView: React.FC<AuthAndDashboardViewProps> = ({
           )}
 
           {activeTab === 'addresses' && (
-            <div className="p-6 rounded-3xl bg-white border border-[#DCE2EC] space-y-5">
+            <div className="p-6 rounded-3xl bg-white border border-[#DDD0BE] space-y-5">
               <div className="flex items-center justify-between gap-3">
-                <h2 className="text-lg font-bold text-[#0B1F3A]">آدرس‌های تحویل سفارش</h2>
+                <h2 className="text-lg font-bold text-[#1E265C]">آدرس‌های تحویل سفارش</h2>
                 <button
                   type="button"
                   onClick={() => setShowAddrForm((v) => !v)}
-                  className="min-h-[40px] px-4 py-2 rounded-xl bg-[#0B1F3A] text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+                  className="min-h-[40px] px-4 py-2 rounded-xl bg-[#1E265C] text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
                 >
                   <Plus className="w-4 h-4" />
                   <span>افزودن آدرس جدید</span>
@@ -736,7 +736,7 @@ export const AuthAndDashboardView: React.FC<AuthAndDashboardViewProps> = ({
               {showAddrForm && (
                 <form
                   onSubmit={handleAddressSubmit}
-                  className="p-4 sm:p-5 rounded-2xl bg-[#FCFAF7] border border-[#E2C275] space-y-3"
+                  className="p-4 sm:p-5 rounded-2xl bg-[#FFF9E9] border border-[#FDB913] space-y-3"
                 >
                   {addrError && (
                     <p className="text-xs text-red-700 bg-red-50 border border-red-200 rounded-xl px-3 py-2">
@@ -754,7 +754,7 @@ export const AuthAndDashboardView: React.FC<AuthAndDashboardViewProps> = ({
                         value={addrTitle}
                         onChange={(e) => setAddrTitle(e.target.value)}
                         placeholder="مثلاً محل کار"
-                        className="w-full h-10 px-3 rounded-xl bg-white border border-[#DCE2EC] text-xs"
+                        className="w-full h-10 px-3 rounded-xl bg-white border border-[#DDD0BE] text-xs"
                       />
                     </div>
                     <div>
@@ -767,7 +767,7 @@ export const AuthAndDashboardView: React.FC<AuthAndDashboardViewProps> = ({
                         value={addrRecipient}
                         onChange={(e) => setAddrRecipient(e.target.value)}
                         placeholder="نام کامل"
-                        className="w-full h-10 px-3 rounded-xl bg-white border border-[#DCE2EC] text-xs"
+                        className="w-full h-10 px-3 rounded-xl bg-white border border-[#DDD0BE] text-xs"
                       />
                     </div>
                     <div>
@@ -781,7 +781,7 @@ export const AuthAndDashboardView: React.FC<AuthAndDashboardViewProps> = ({
                         onChange={(e) => setAddrPhone(e.target.value)}
                         placeholder="09123456789"
                         dir="ltr"
-                        className="w-full h-10 px-3 rounded-xl bg-white border border-[#DCE2EC] text-xs text-left"
+                        className="w-full h-10 px-3 rounded-xl bg-white border border-[#DDD0BE] text-xs text-left"
                       />
                     </div>
                   </div>
@@ -795,7 +795,7 @@ export const AuthAndDashboardView: React.FC<AuthAndDashboardViewProps> = ({
                         type="text"
                         value={addrCity}
                         onChange={(e) => setAddrCity(e.target.value)}
-                        className="w-full h-10 px-3 rounded-xl bg-white border border-[#DCE2EC] text-xs"
+                        className="w-full h-10 px-3 rounded-xl bg-white border border-[#DDD0BE] text-xs"
                       />
                     </div>
                     <div>
@@ -808,7 +808,7 @@ export const AuthAndDashboardView: React.FC<AuthAndDashboardViewProps> = ({
                         value={addrPostal}
                         onChange={(e) => setAddrPostal(e.target.value)}
                         dir="ltr"
-                        className="w-full h-10 px-3 rounded-xl bg-white border border-[#DCE2EC] text-xs text-left"
+                        className="w-full h-10 px-3 rounded-xl bg-white border border-[#DDD0BE] text-xs text-left"
                       />
                     </div>
                   </div>
@@ -822,20 +822,20 @@ export const AuthAndDashboardView: React.FC<AuthAndDashboardViewProps> = ({
                       value={addrStreet}
                       onChange={(e) => setAddrStreet(e.target.value)}
                       placeholder="خیابان، کوچه، پلاک، طبقه..."
-                      className="w-full h-10 px-3 rounded-xl bg-white border border-[#DCE2EC] text-xs"
+                      className="w-full h-10 px-3 rounded-xl bg-white border border-[#DDD0BE] text-xs"
                     />
                   </div>
                   <div className="flex gap-2">
                     <button
                       type="submit"
-                      className="min-h-[40px] px-4 rounded-xl bg-[#C9A14A] text-white text-xs font-semibold cursor-pointer"
+                      className="min-h-[40px] px-4 rounded-xl bg-[#FDB913] text-[#1E265C] text-xs font-semibold cursor-pointer"
                     >
                       ذخیره آدرس
                     </button>
                     <button
                       type="button"
                       onClick={() => setShowAddrForm(false)}
-                      className="min-h-[40px] px-4 rounded-xl border border-[#DCE2EC] text-xs text-zinc-600 cursor-pointer"
+                      className="min-h-[40px] px-4 rounded-xl border border-[#DDD0BE] text-xs text-zinc-600 cursor-pointer"
                     >
                       انصراف
                     </button>
@@ -852,13 +852,13 @@ export const AuthAndDashboardView: React.FC<AuthAndDashboardViewProps> = ({
                   {user.addresses.map((addr) => (
                     <div
                       key={addr.id}
-                      className="p-4 rounded-2xl bg-[#FCFAF7] border border-[#DCE2EC] flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                      className="p-4 rounded-2xl bg-[#FFF9E9] border border-[#DDD0BE] flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                     >
                       <div className="space-y-1">
-                        <div className="flex items-center gap-2 text-sm font-semibold text-[#0B1F3A]">
+                        <div className="flex items-center gap-2 text-sm font-semibold text-[#1E265C]">
                           <span>{addr.title}</span>
                           {addr.isDefault && (
-                            <span className="text-xs text-[#8F6714]">· پیش‌فرض</span>
+                            <span className="text-xs text-[#9A6A00]">· پیش‌فرض</span>
                           )}
                         </div>
                         <p className="text-xs text-zinc-600">
@@ -874,7 +874,7 @@ export const AuthAndDashboardView: React.FC<AuthAndDashboardViewProps> = ({
                           <button
                             type="button"
                             onClick={() => onSetDefaultAddress(addr.id)}
-                            className="px-3 py-1.5 rounded-lg border border-[#E2C275] bg-white text-[11px] font-medium text-[#8F6714] cursor-pointer"
+                            className="px-3 py-1.5 rounded-lg border border-[#FDB913] bg-white text-[11px] font-medium text-[#9A6A00] cursor-pointer"
                           >
                             تنظیم پیش‌فرض
                           </button>
@@ -883,7 +883,7 @@ export const AuthAndDashboardView: React.FC<AuthAndDashboardViewProps> = ({
                           type="button"
                           onClick={() => onDeleteAddress(addr.id)}
                           aria-label={`حذف آدرس ${addr.title}`}
-                          className="p-2 rounded-lg border border-[#DCE2EC] bg-white text-zinc-500 hover:text-red-600 cursor-pointer"
+                          className="p-2 rounded-lg border border-[#DDD0BE] bg-white text-zinc-500 hover:text-red-600 cursor-pointer"
                         >
                           <Trash2 className="w-4 h-4" />
                         </button>
@@ -896,14 +896,14 @@ export const AuthAndDashboardView: React.FC<AuthAndDashboardViewProps> = ({
           )}
 
           {activeTab === 'tickets' && (
-            <div className="p-6 rounded-3xl bg-white border border-[#DCE2EC] space-y-6">
-              <h2 className="text-lg font-bold text-[#0B1F3A]">پشتیبانی و خدمات اصالت</h2>
+            <div className="p-6 rounded-3xl bg-white border border-[#DDD0BE] space-y-6">
+              <h2 className="text-lg font-bold text-[#1E265C]">پشتیبانی و خدمات اصالت</h2>
 
               <form
                 onSubmit={handleTicketSubmit}
-                className="p-4 sm:p-5 rounded-2xl bg-[#FCFAF7] border border-[#DCE2EC] space-y-3"
+                className="p-4 sm:p-5 rounded-2xl bg-[#FFF9E9] border border-[#DDD0BE] space-y-3"
               >
-                <h3 className="text-sm font-semibold text-[#0B1F3A]">ارسال درخواست جدید</h3>
+                <h3 className="text-sm font-semibold text-[#1E265C]">ارسال درخواست جدید</h3>
                 {ticketError && (
                   <p className="text-xs text-red-700 bg-red-50 border border-red-200 rounded-xl px-3 py-2">
                     {ticketError}
@@ -925,7 +925,7 @@ export const AuthAndDashboardView: React.FC<AuthAndDashboardViewProps> = ({
                       onChange={(e) =>
                         setTicketCategory(e.target.value as 'warranty' | 'order' | 'technical')
                       }
-                      className="w-full h-10 px-3 rounded-xl bg-white border border-[#DCE2EC] text-xs"
+                      className="w-full h-10 px-3 rounded-xl bg-white border border-[#DDD0BE] text-xs"
                     >
                       <option value="warranty">اصالت و شناسنامه سنگ</option>
                       <option value="order">پیگیری سفارش</option>
@@ -942,7 +942,7 @@ export const AuthAndDashboardView: React.FC<AuthAndDashboardViewProps> = ({
                       value={ticketSubject}
                       onChange={(e) => setTicketSubject(e.target.value)}
                       placeholder="مثلاً مشاوره انتخاب سایز دستبند یا بسته‌بندی هدیه"
-                      className="w-full h-10 px-3 rounded-xl bg-white border border-[#DCE2EC] text-xs"
+                      className="w-full h-10 px-3 rounded-xl bg-white border border-[#DDD0BE] text-xs"
                     />
                   </div>
                 </div>
@@ -956,12 +956,12 @@ export const AuthAndDashboardView: React.FC<AuthAndDashboardViewProps> = ({
                     value={ticketMessage}
                     onChange={(e) => setTicketMessage(e.target.value)}
                     placeholder="توضیحات یا شماره سفارش خود را بنویسید..."
-                    className="w-full p-3 rounded-xl bg-white border border-[#DCE2EC] text-xs"
+                    className="w-full p-3 rounded-xl bg-white border border-[#DDD0BE] text-xs"
                   />
                 </div>
                 <button
                   type="submit"
-                  className="min-h-[42px] px-5 rounded-xl bg-[#0B1F3A] text-white text-xs font-semibold cursor-pointer"
+                  className="min-h-[42px] px-5 rounded-xl bg-[#1E265C] text-white text-xs font-semibold cursor-pointer"
                 >
                   ثبت تیکت پشتیبانی
                 </button>
@@ -976,18 +976,18 @@ export const AuthAndDashboardView: React.FC<AuthAndDashboardViewProps> = ({
                   user.tickets.map((t) => (
                     <div
                       key={t.id}
-                      className="p-4 rounded-2xl bg-[#FCFAF7] border border-[#DCE2EC] space-y-2"
+                      className="p-4 rounded-2xl bg-[#FFF9E9] border border-[#DDD0BE] space-y-2"
                     >
                       <div className="flex items-center justify-between text-xs">
-                        <span className="font-semibold text-[#0B1F3A]">{t.subject}</span>
-                        <span className="text-[#8F6714] font-medium">
+                        <span className="font-semibold text-[#1E265C]">{t.subject}</span>
+                        <span className="text-[#9A6A00] font-medium">
                           {t.status === 'answered' ? 'پاسخ داده شده' : 'در حال بررسی'} · {t.createdAt}
                         </span>
                       </div>
                       <p className="text-xs text-zinc-700 leading-relaxed">{t.message}</p>
                       {t.reply && (
-                        <div className="p-3 rounded-xl bg-white border border-[#DCE2EC] text-xs text-zinc-700">
-                          <span className="font-semibold text-[#8F6714]">پاسخ کارشناس: </span>
+                        <div className="p-3 rounded-xl bg-white border border-[#DDD0BE] text-xs text-zinc-700">
+                          <span className="font-semibold text-[#9A6A00]">پاسخ کارشناس: </span>
                           {t.reply}
                         </div>
                       )}
@@ -1001,9 +1001,9 @@ export const AuthAndDashboardView: React.FC<AuthAndDashboardViewProps> = ({
           {activeTab === 'profile' && (
             <form
               onSubmit={handleProfileSave}
-              className="p-6 rounded-3xl bg-white border border-[#DCE2EC] space-y-4"
+              className="p-6 rounded-3xl bg-white border border-[#DDD0BE] space-y-4"
             >
-              <h2 className="text-lg font-bold text-[#0B1F3A]">ویرایش اطلاعات حساب کاربری</h2>
+              <h2 className="text-lg font-bold text-[#1E265C]">ویرایش اطلاعات حساب کاربری</h2>
 
               {profErr && (
                 <p className="text-xs text-red-700 bg-red-50 border border-red-200 rounded-xl px-3 py-2">
@@ -1027,7 +1027,7 @@ export const AuthAndDashboardView: React.FC<AuthAndDashboardViewProps> = ({
                     type="text"
                     value={profName}
                     onChange={(e) => setProfName(e.target.value)}
-                    className="w-full h-11 px-3.5 rounded-xl bg-[#FCFAF7] border border-[#DCE2EC] text-sm"
+                    className="w-full h-11 px-3.5 rounded-xl bg-[#FFF9E9] border border-[#DDD0BE] text-sm"
                   />
                 </div>
                 <div>
@@ -1040,7 +1040,7 @@ export const AuthAndDashboardView: React.FC<AuthAndDashboardViewProps> = ({
                     value={profEmail}
                     onChange={(e) => setProfEmail(e.target.value)}
                     dir="ltr"
-                    className="w-full h-11 px-3.5 rounded-xl bg-[#FCFAF7] border border-[#DCE2EC] text-sm text-left"
+                    className="w-full h-11 px-3.5 rounded-xl bg-[#FFF9E9] border border-[#DDD0BE] text-sm text-left"
                   />
                 </div>
                 <div>
@@ -1053,7 +1053,7 @@ export const AuthAndDashboardView: React.FC<AuthAndDashboardViewProps> = ({
                     value={profNational}
                     onChange={(e) => setProfNational(e.target.value)}
                     dir="ltr"
-                    className="w-full h-11 px-3.5 rounded-xl bg-[#FCFAF7] border border-[#DCE2EC] text-sm text-left"
+                    className="w-full h-11 px-3.5 rounded-xl bg-[#FFF9E9] border border-[#DDD0BE] text-sm text-left"
                   />
                 </div>
                 <div>
@@ -1062,7 +1062,7 @@ export const AuthAndDashboardView: React.FC<AuthAndDashboardViewProps> = ({
                     type="text"
                     readOnly
                     value={toPersianDigits(user.phone)}
-                    className="w-full h-11 px-3.5 rounded-xl bg-[#E6ECF5] border border-[#DCE2EC] text-sm text-zinc-600"
+                    className="w-full h-11 px-3.5 rounded-xl bg-[#F2E6CD] border border-[#DDD0BE] text-sm text-zinc-600"
                   />
                 </div>
               </div>
@@ -1072,14 +1072,14 @@ export const AuthAndDashboardView: React.FC<AuthAndDashboardViewProps> = ({
                   type="checkbox"
                   checked={profNotify}
                   onChange={(e) => setProfNotify(e.target.checked)}
-                  className="accent-[#C9A14A] w-4 h-4"
+                  className="accent-[#FDB913] w-4 h-4"
                 />
                 <span>دریافت پیامک وضعیت سفارش و موجودی پرچمداران جدید</span>
               </label>
 
               <button
                 type="submit"
-                className="min-h-[44px] px-6 rounded-xl bg-[#0B1F3A] hover:bg-[#112A4C] text-white text-sm font-semibold cursor-pointer"
+                className="min-h-[44px] px-6 rounded-xl bg-[#1E265C] hover:bg-[#263070] text-white text-sm font-semibold cursor-pointer"
               >
                 ذخیره تغییرات
               </button>

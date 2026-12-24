@@ -461,16 +461,16 @@ export const HeaderAndMobileNav: React.FC<HeaderAndMobileNavProps> = ({
       <div
         role="region"
         aria-label="نتایج زنده جستجو"
-        className="absolute inset-x-0 top-full mt-2 z-50 bg-white border border-[#E0E5EE] rounded-2xl shadow-[0_24px_56px_-18px_rgba(11,31,58,0.22)] overflow-hidden animate-sheet-up"
+        className="absolute inset-x-0 top-full mt-2 z-50 bg-white border border-[#E0D3BF] rounded-2xl shadow-[0_24px_56px_-18px_rgba(30,38,92,0.22)] overflow-hidden animate-sheet-up"
       >
         {ajaxLoading ? (
           <div className="p-5 flex items-center justify-center gap-2 text-xs text-slate-500">
-            <Loader2 className="w-4 h-4 animate-spin text-[#B88928]" />
+            <Loader2 className="w-4 h-4 animate-spin text-[#E5A408]" />
             <span>در حال جستجوی زنده محصولات...</span>
           </div>
         ) : ajaxResults.length === 0 ? (
           <div className="p-5 text-center space-y-1">
-            <p className="text-xs font-semibold text-[#0B1F3A]">
+            <p className="text-xs font-semibold text-[#1E265C]">
               محصولی با عبارت «{searchQuery}» یافت نشد.
             </p>
             <p className="text-[11px] text-slate-500">
@@ -479,21 +479,21 @@ export const HeaderAndMobileNav: React.FC<HeaderAndMobileNavProps> = ({
           </div>
         ) : (
           <div>
-            <div className="px-4 py-2.5 bg-[#F4F6FA] border-b border-[#E0E5EE] flex items-center justify-between text-[11px] text-slate-600">
+            <div className="px-4 py-2.5 bg-[#FFF9E9] border-b border-[#E0D3BF] flex items-center justify-between text-[11px] text-slate-600">
               <span>نتایج زنده جستجو</span>
-              <span className="tabular-nums font-bold text-[#8F6714]">
+              <span className="tabular-nums font-bold text-[#9A6A00]">
                 {toPersianDigits(ajaxTotal)} محصول پیدا شد
               </span>
             </div>
-            <ul className="divide-y divide-[#EEF1F6] max-h-[340px] overflow-y-auto">
+            <ul className="divide-y divide-[#F6EEDB] max-h-[340px] overflow-y-auto">
               {ajaxResults.map((p) => (
                 <li key={p.id}>
                   <button
                     type="button"
                     onClick={() => handleSelectAjaxProduct(p.id)}
-                    className="w-full px-4 py-3 flex items-center gap-3 hover:bg-[#F7F8FA] transition-colors text-right cursor-pointer"
+                    className="w-full px-4 py-3 flex items-center gap-3 hover:bg-[#FFF9E9] transition-colors text-right cursor-pointer"
                   >
-                    <span className="w-12 h-12 rounded-xl overflow-hidden bg-[#F7F8FA] border border-[#E0E5EE] shrink-0">
+                    <span className="w-12 h-12 rounded-xl overflow-hidden bg-[#FFF9E9] border border-[#E0D3BF] shrink-0">
                       <ProductVisual
                         visualType={p.visualType}
                         image={p.image}
@@ -501,14 +501,14 @@ export const HeaderAndMobileNav: React.FC<HeaderAndMobileNavProps> = ({
                       />
                     </span>
                     <span className="min-w-0 flex-1">
-                      <span className="block text-xs sm:text-sm font-semibold text-[#0B1F3A] truncate">
+                      <span className="block text-xs sm:text-sm font-semibold text-[#1E265C] truncate">
                         {p.name}
                       </span>
                       <span className="block text-[11px] text-slate-500 mt-0.5">
                         {p.categoryLabel} · {p.brand}
                       </span>
                     </span>
-                    <span className="text-xs font-bold text-[#8F6714] tabular-nums shrink-0">
+                    <span className="text-xs font-bold text-[#9A6A00] tabular-nums shrink-0">
                       {formatToman(p.price)}
                     </span>
                   </button>
@@ -523,10 +523,10 @@ export const HeaderAndMobileNav: React.FC<HeaderAndMobileNavProps> = ({
                 setMobileSearchOpen(false);
                 onSearchSubmit(searchQuery);
               }}
-              className="w-full py-3 px-4 bg-[#F4F6FA] hover:bg-[#E6ECF5] border-t border-[#E0E5EE] text-xs font-bold text-[#0B1F3A] flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+              className="w-full py-3 px-4 bg-[#FFF9E9] hover:bg-[#F2E6CD] border-t border-[#E0D3BF] text-xs font-bold text-[#1E265C] flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
             >
               <span>مشاهده همه نتایج در آرشیو فروشگاه</span>
-              <ArrowLeft className="w-3.5 h-3.5 text-[#B88928]" />
+              <ArrowLeft className="w-3.5 h-3.5 text-[#E5A408]" />
             </button>
           </div>
         )}
@@ -536,7 +536,7 @@ export const HeaderAndMobileNav: React.FC<HeaderAndMobileNavProps> = ({
 
   return (
     <>
-      <header ref={headerRef} className="relative z-40 bg-[#F7F8FA] md:bg-[#F5F7FA]">
+      <header ref={headerRef} className="relative z-40 bg-[#FFF9E9] md:bg-[#FFF9E9]">
         {/* Desktop Woodmart Jewelry Inspired Multi-Tier Header with Floating Center Medallion */}
         <div className="hidden md:block">
           {/* Top Quiet Utility Strip */}
@@ -545,40 +545,40 @@ export const HeaderAndMobileNav: React.FC<HeaderAndMobileNavProps> = ({
               <button
                 type="button"
                 onClick={() => handleMegaNavigate('shop')}
-                className="hover:text-[#0B1F3A] transition-colors cursor-pointer whitespace-nowrap"
+                className="hover:text-[#1E265C] transition-colors cursor-pointer whitespace-nowrap"
               >
                 فروشگاه
               </button>
               <button
                 type="button"
                 onClick={() => handleMegaNavigate('contact')}
-                className="hover:text-[#0B1F3A] transition-colors cursor-pointer whitespace-nowrap"
+                className="hover:text-[#1E265C] transition-colors cursor-pointer whitespace-nowrap"
               >
                 تماس با ما
               </button>
               <button
                 type="button"
                 onClick={() => handleMegaNavigate('articles')}
-                className="hover:text-[#0B1F3A] transition-colors cursor-pointer whitespace-nowrap"
+                className="hover:text-[#1E265C] transition-colors cursor-pointer whitespace-nowrap"
               >
                 مجله شوکا
               </button>
               <button
                 type="button"
                 onClick={() => handleMegaNavigate('faq')}
-                className="hover:text-[#0B1F3A] transition-colors cursor-pointer whitespace-nowrap"
+                className="hover:text-[#1E265C] transition-colors cursor-pointer whitespace-nowrap"
               >
                 سوالات متداول
               </button>
             </nav>
 
-            <div className="flex items-center gap-4 text-[#0B1F3A]/80">
+            <div className="flex items-center gap-4 text-[#1E265C]/80">
               <a
                 href={STORE_INFO.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="صفحه اینستاگرام شوکا"
-                className="inline-flex items-center gap-1.5 hover:text-[#8F6714] transition-colors"
+                className="inline-flex items-center gap-1.5 hover:text-[#9A6A00] transition-colors"
               >
                 <Instagram className="w-3.5 h-3.5" />
                 <span dir="ltr" className="hidden lg:inline">{STORE_INFO.instagramHandle}</span>
@@ -592,7 +592,7 @@ export const HeaderAndMobileNav: React.FC<HeaderAndMobileNavProps> = ({
           <div className="max-w-7xl mx-auto px-6 pb-3 relative">
             <div className="relative">
               {/* Row 1: Crisp White Rounded Pill Strip */}
-              <div className="bg-white border border-[#E5E8EE] rounded-full h-[64px] px-5 lg:px-7 flex items-center justify-between shadow-[0_10px_30px_-20px_rgba(11,31,58,0.18)]">
+              <div className="bg-white border border-[#E8DEC9] rounded-full h-[64px] px-5 lg:px-7 flex items-center justify-between shadow-[0_10px_30px_-20px_rgba(30,38,92,0.18)]">
                 {/* Right Side (RTL start): Account & Phone */}
                 <div className="flex items-center gap-4 lg:gap-5 w-[42%] justify-start">
                   <button
@@ -600,23 +600,23 @@ export const HeaderAndMobileNav: React.FC<HeaderAndMobileNavProps> = ({
                     onClick={() => handleMegaNavigate('dashboard')}
                     className={`inline-flex items-center gap-2 text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                       currentPage === 'dashboard'
-                        ? 'text-[#8F6714]'
-                        : 'text-[#0B1F3A] hover:text-[#8F6714]'
+                        ? 'text-[#9A6A00]'
+                        : 'text-[#1E265C] hover:text-[#9A6A00]'
                     }`}
                   >
-                    <User className="w-4 h-4 text-[#B88928]" strokeWidth={2} />
+                    <User className="w-4 h-4 text-[#E5A408]" strokeWidth={2} />
                     <span className="truncate max-w-[140px]">
                       {user ? user.name : 'ورود / ثبت‌نام'}
                     </span>
                   </button>
 
-                  <span className="h-4 w-px bg-[#E5E8EE]" aria-hidden="true" />
+                  <span className="h-4 w-px bg-[#E8DEC9]" aria-hidden="true" />
 
                   <a
                     href={`tel:${STORE_INFO.phoneLandlineRaw}`}
-                    className="inline-flex items-center gap-2 text-xs font-bold text-[#0B1F3A] hover:text-[#8F6714] whitespace-nowrap transition-colors"
+                    className="inline-flex items-center gap-2 text-xs font-bold text-[#1E265C] hover:text-[#9A6A00] whitespace-nowrap transition-colors"
                   >
-                    <Phone className="w-4 h-4 text-[#B88928]" strokeWidth={2} />
+                    <Phone className="w-4 h-4 text-[#E5A408]" strokeWidth={2} />
                     <span dir="ltr" className="tabular-nums">
                       {STORE_INFO.phoneLandlineDisplay}
                     </span>
@@ -639,8 +639,8 @@ export const HeaderAndMobileNav: React.FC<HeaderAndMobileNavProps> = ({
                     aria-expanded={desktopSearchOpen}
                     className={`w-10 h-10 rounded-full flex items-center justify-center transition-colors cursor-pointer ${
                       desktopSearchOpen
-                        ? 'bg-[#0B1F3A] text-[#E2C275]'
-                        : 'text-[#0B1F3A] hover:bg-[#F4F6FA] hover:text-[#8F6714]'
+                        ? 'bg-[#1E265C] text-[#FDB913]'
+                        : 'text-[#1E265C] hover:bg-[#FFF9E9] hover:text-[#9A6A00]'
                     }`}
                   >
                     {desktopSearchOpen ? <X className="w-4 h-4" /> : <Search className="w-4 h-4" strokeWidth={2} />}
@@ -650,11 +650,11 @@ export const HeaderAndMobileNav: React.FC<HeaderAndMobileNavProps> = ({
                     type="button"
                     onClick={() => handleMegaNavigate('dashboard')}
                     aria-label={`علاقه‌مندی‌ها (${toPersianDigits(wishlistCount)} کالا)`}
-                    className="relative w-10 h-10 rounded-full flex items-center justify-center text-[#0B1F3A] hover:bg-[#F4F6FA] hover:text-[#8F6714] transition-colors cursor-pointer"
+                    className="relative w-10 h-10 rounded-full flex items-center justify-center text-[#1E265C] hover:bg-[#FFF9E9] hover:text-[#9A6A00] transition-colors cursor-pointer"
                   >
                     <Heart className="w-4 h-4" strokeWidth={2} />
                     {wishlistCount > 0 && (
-                      <span className="absolute top-1 right-1 min-w-[16px] h-[16px] px-1 rounded-full bg-[#C9A14A] text-white text-[9px] font-bold flex items-center justify-center tabular-nums">
+                      <span className="absolute top-1 right-1 min-w-[16px] h-[16px] px-1 rounded-full bg-[#FDB913] text-[#1E265C] text-[9px] font-bold flex items-center justify-center tabular-nums">
                         {toPersianDigits(wishlistCount)}
                       </span>
                     )}
@@ -664,12 +664,12 @@ export const HeaderAndMobileNav: React.FC<HeaderAndMobileNavProps> = ({
                     type="button"
                     onClick={onOpenCart}
                     aria-label={`سبد خرید (${toPersianDigits(cartCount)} کالا)`}
-                    className="h-11 px-4 rounded-full bg-[#0B1F3A] hover:bg-[#112A4C] text-white inline-flex items-center gap-2.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-[0_8px_20px_-10px_rgba(11,31,58,0.55)]"
+                    className="h-11 px-4 rounded-full bg-[#1E265C] hover:bg-[#263070] text-white inline-flex items-center gap-2.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-[0_8px_20px_-10px_rgba(30,38,92,0.55)]"
                   >
                     <span className="relative flex items-center justify-center">
-                      <ShoppingBag className="w-4 h-4 text-[#E2C275]" strokeWidth={2} />
+                      <ShoppingBag className="w-4 h-4 text-[#FDB913]" strokeWidth={2} />
                       {cartCount > 0 && (
-                        <span className="absolute -top-2 -left-2 min-w-[16px] h-[16px] px-1 rounded-full bg-[#C9A14A] text-[#0B1F3A] text-[9px] font-extrabold flex items-center justify-center tabular-nums">
+                        <span className="absolute -top-2 -left-2 min-w-[16px] h-[16px] px-1 rounded-full bg-[#FDB913] text-[#1E265C] text-[9px] font-extrabold flex items-center justify-center tabular-nums">
                           {toPersianDigits(cartCount)}
                         </span>
                       )}
@@ -684,7 +684,7 @@ export const HeaderAndMobileNav: React.FC<HeaderAndMobileNavProps> = ({
               </div>
 
               {/* Row 2: Deep Navy Rounded Navigation Capsule */}
-              <div className="mt-2 bg-[#0B1F3A] border border-[#1B3B66] rounded-full h-[50px] px-6 lg:px-8 flex items-center justify-between shadow-[0_12px_28px_-16px_rgba(11,31,58,0.45)]">
+              <div className="mt-2 bg-[#1E265C] border border-[#303C82] rounded-full h-[50px] px-6 lg:px-8 flex items-center justify-between shadow-[0_12px_28px_-16px_rgba(30,38,92,0.45)]">
                 {/* Right Nav Links (RTL Start) */}
                 <nav aria-label="منوی اصلی" className="flex items-center gap-5 lg:gap-7 w-[42%] justify-start text-xs lg:text-[13px] font-medium text-white/90">
                   <div
@@ -698,14 +698,14 @@ export const HeaderAndMobileNav: React.FC<HeaderAndMobileNavProps> = ({
                       aria-controls="desktop-mega-menu"
                       onClick={togglePinMegaMenu}
                       className={`inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
-                        megaMenuOpen ? 'text-[#E2C275] font-semibold' : 'text-white hover:text-[#E2C275]'
+                        megaMenuOpen ? 'text-[#FDB913] font-semibold' : 'text-white hover:text-[#FDB913]'
                       }`}
                     >
-                      <LayoutGrid className="w-4 h-4 text-[#E2C275]" strokeWidth={1.9} />
+                      <LayoutGrid className="w-4 h-4 text-[#FDB913]" strokeWidth={1.9} />
                       <span>دسته‌بندی‌ها</span>
                       <ChevronDown
                         className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                          megaMenuOpen ? 'rotate-180 text-[#E2C275]' : 'text-white/70'
+                          megaMenuOpen ? 'rotate-180 text-[#FDB913]' : 'text-white/70'
                         }`}
                       />
                     </button>
@@ -715,7 +715,7 @@ export const HeaderAndMobileNav: React.FC<HeaderAndMobileNavProps> = ({
                     type="button"
                     onClick={() => handleMegaNavigate('home')}
                     className={`whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
-                      currentPage === 'home' ? 'text-[#E2C275] font-bold' : 'hover:text-[#E2C275]'
+                      currentPage === 'home' ? 'text-[#FDB913] font-bold' : 'hover:text-[#FDB913]'
                     }`}
                   >
                     خانه
@@ -726,8 +726,8 @@ export const HeaderAndMobileNav: React.FC<HeaderAndMobileNavProps> = ({
                     onClick={() => handleMegaNavigate('shop')}
                     className={`whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                       currentPage === 'shop' || currentPage === 'product'
-                        ? 'text-[#E2C275] font-bold'
-                        : 'hover:text-[#E2C275]'
+                        ? 'text-[#FDB913] font-bold'
+                        : 'hover:text-[#FDB913]'
                     }`}
                   >
                     فروشگاه
@@ -737,7 +737,7 @@ export const HeaderAndMobileNav: React.FC<HeaderAndMobileNavProps> = ({
                     type="button"
                     onClick={() => handleMegaNavigate('about')}
                     className={`whitespace-nowrap shrink-0 transition-colors cursor-pointer hidden lg:inline-block ${
-                      currentPage === 'about' ? 'text-[#E2C275] font-bold' : 'hover:text-[#E2C275]'
+                      currentPage === 'about' ? 'text-[#FDB913] font-bold' : 'hover:text-[#FDB913]'
                     }`}
                   >
                     درباره ما
@@ -752,28 +752,28 @@ export const HeaderAndMobileNav: React.FC<HeaderAndMobileNavProps> = ({
                   <button
                     type="button"
                     onClick={() => handleMegaNavigate('shop', { category: 'rings' })}
-                    className="whitespace-nowrap shrink-0 hover:text-[#E2C275] transition-colors cursor-pointer"
+                    className="whitespace-nowrap shrink-0 hover:text-[#FDB913] transition-colors cursor-pointer"
                   >
                     انگشتر
                   </button>
                   <button
                     type="button"
                     onClick={() => handleMegaNavigate('shop', { category: 'necklaces' })}
-                    className="whitespace-nowrap shrink-0 hover:text-[#E2C275] transition-colors cursor-pointer"
+                    className="whitespace-nowrap shrink-0 hover:text-[#FDB913] transition-colors cursor-pointer"
                   >
                     گردنبند
                   </button>
                   <button
                     type="button"
                     onClick={() => handleMegaNavigate('shop', { category: 'bracelets' })}
-                    className="whitespace-nowrap shrink-0 hover:text-[#E2C275] transition-colors cursor-pointer"
+                    className="whitespace-nowrap shrink-0 hover:text-[#FDB913] transition-colors cursor-pointer"
                   >
                     دستبند
                   </button>
                   <button
                     type="button"
                     onClick={() => handleMegaNavigate('shop', { category: 'earrings' })}
-                    className="whitespace-nowrap shrink-0 hover:text-[#E2C275] transition-colors cursor-pointer"
+                    className="whitespace-nowrap shrink-0 hover:text-[#FDB913] transition-colors cursor-pointer"
                   >
                     گوشواره
                   </button>
@@ -786,9 +786,9 @@ export const HeaderAndMobileNav: React.FC<HeaderAndMobileNavProps> = ({
                   type="button"
                   onClick={() => handleMegaNavigate('home')}
                   aria-label="صفحه اصلی شوکا"
-                  className="pointer-events-auto w-[158px] h-[158px] rounded-full bg-white border border-[#E9D9AA] ring-4 ring-white shadow-[0_14px_38px_-14px_rgba(11,31,58,0.28)] flex items-center justify-center cursor-pointer transition-transform duration-200 hover:scale-[1.02] focus-visible:outline-2 focus-visible:outline-[#B88928]"
+                  className="pointer-events-auto w-[158px] h-[158px] rounded-full bg-white border border-[#D7BA98] ring-4 ring-white shadow-[0_14px_38px_-14px_rgba(30,38,92,0.28)] flex items-center justify-center cursor-pointer transition-transform duration-200 hover:scale-[1.02] focus-visible:outline-2 focus-visible:outline-[#E5A408]"
                 >
-                  <span className="w-[144px] h-[144px] rounded-full border border-dashed border-[#DFC27D]/75 flex items-center justify-center pb-0.5">
+                  <span className="w-[144px] h-[144px] rounded-full border border-dashed border-[#FFCA42]/75 flex items-center justify-center pb-0.5">
                     <ShouckaLogo centered />
                   </span>
                 </button>
@@ -802,7 +802,7 @@ export const HeaderAndMobileNav: React.FC<HeaderAndMobileNavProps> = ({
                   <label htmlFor="desktop-header-search" className="sr-only">
                     جستجوی زنده در محصولات
                   </label>
-                  <Search className="w-4 h-4 text-[#B88928] absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <Search className="w-4 h-4 text-[#E5A408] absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none" />
                   <input
                     ref={desktopSearchInputRef}
                     id="desktop-header-search"
@@ -815,11 +815,11 @@ export const HeaderAndMobileNav: React.FC<HeaderAndMobileNavProps> = ({
                       setAjaxOpen(true);
                     }}
                     placeholder="جستجوی آنی در دستبند، انگشتر، سنگ طبیعی، مروارید..."
-                    className="w-full h-12 pr-11 pl-28 rounded-full bg-white border border-[#C9A14A] shadow-[0_16px_40px_-18px_rgba(11,31,58,0.26)] text-sm text-[#0B1F3A] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#C9A14A]/30"
+                    className="w-full h-12 pr-11 pl-28 rounded-full bg-white border border-[#FDB913] shadow-[0_16px_40px_-18px_rgba(30,38,92,0.26)] text-sm text-[#1E265C] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#FDB913]/30"
                   />
                   <button
                     type="submit"
-                    className="absolute left-1.5 top-1/2 -translate-y-1/2 h-9 px-5 rounded-full bg-[#0B1F3A] hover:bg-[#112A4C] text-[#E2C275] text-xs font-bold cursor-pointer transition-colors"
+                    className="absolute left-1.5 top-1/2 -translate-y-1/2 h-9 px-5 rounded-full bg-[#1E265C] hover:bg-[#263070] text-[#FDB913] text-xs font-bold cursor-pointer transition-colors"
                   >
                     جستجو
                   </button>
@@ -836,9 +836,9 @@ export const HeaderAndMobileNav: React.FC<HeaderAndMobileNavProps> = ({
                 onMouseLeave={scheduleCloseMegaMenu}
                 className="absolute inset-x-6 top-[calc(100%-8px)] z-50 animate-sheet-up"
               >
-                <div className="bg-white border border-[#E0E5EE] rounded-3xl shadow-[0_28px_64px_-22px_rgba(11,31,58,0.26)] overflow-hidden">
+                <div className="bg-white border border-[#E0D3BF] rounded-3xl shadow-[0_28px_64px_-22px_rgba(30,38,92,0.26)] overflow-hidden">
                   <div className="grid grid-cols-12 min-h-[340px]">
-                    <div className="col-span-3 bg-[#F4F6FA] border-l border-[#E0E5EE] p-4 space-y-1">
+                    <div className="col-span-3 bg-[#FFF9E9] border-l border-[#E0D3BF] p-4 space-y-1">
                       <p className="px-3 pb-2 text-[11px] font-semibold text-slate-500">
                         دسته‌بندی‌های فروشگاه
                       </p>
@@ -853,16 +853,16 @@ export const HeaderAndMobileNav: React.FC<HeaderAndMobileNavProps> = ({
                             onClick={() => handleMegaNavigate('shop', { category: cat.id })}
                             className={`w-full flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-xl text-right transition-colors cursor-pointer ${
                               isActive
-                                ? 'bg-white border border-[#E9D9AA] text-[#0B1F3A] shadow-2xs'
-                                : 'border border-transparent text-slate-700 hover:bg-white/75 hover:text-[#0B1F3A]'
+                                ? 'bg-white border border-[#D7BA98] text-[#1E265C] shadow-2xs'
+                                : 'border border-transparent text-slate-700 hover:bg-white/75 hover:text-[#1E265C]'
                             }`}
                           >
                             <span className="flex items-center gap-2.5 min-w-0">
                               <span
                                 className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 transition-colors ${
                                   isActive
-                                    ? 'bg-[#0B1F3A] text-[#E2C275]'
-                                    : 'bg-white border border-[#E0E5EE] text-[#8F6714]'
+                                    ? 'bg-[#1E265C] text-[#FDB913]'
+                                    : 'bg-white border border-[#E0D3BF] text-[#9A6A00]'
                                 }`}
                               >
                                 {cat.icon}
@@ -876,7 +876,7 @@ export const HeaderAndMobileNav: React.FC<HeaderAndMobileNavProps> = ({
                             </span>
                             <ChevronLeft
                               className={`w-3.5 h-3.5 shrink-0 ${
-                                isActive ? 'text-[#B88928]' : 'text-slate-400'
+                                isActive ? 'text-[#E5A408]' : 'text-slate-400'
                               }`}
                             />
                           </button>
@@ -886,9 +886,9 @@ export const HeaderAndMobileNav: React.FC<HeaderAndMobileNavProps> = ({
 
                     <div className="col-span-5 p-6 flex flex-col justify-between bg-white">
                       <div className="space-y-6">
-                        <div className="flex items-center justify-between border-b border-[#EEF1F6] pb-3">
+                        <div className="flex items-center justify-between border-b border-[#F6EEDB] pb-3">
                           <div>
-                            <h3 className="text-base font-extrabold text-[#0B1F3A]">
+                            <h3 className="text-base font-extrabold text-[#1E265C]">
                               {activeMegaConfig.label}
                             </h3>
                             <p className="text-xs text-slate-500 mt-0.5">{activeMegaConfig.subtitle}</p>
@@ -898,7 +898,7 @@ export const HeaderAndMobileNav: React.FC<HeaderAndMobileNavProps> = ({
                             onClick={() =>
                               handleMegaNavigate('shop', { category: activeMegaConfig.id })
                             }
-                            className="text-xs font-semibold text-[#8F6714] hover:text-[#0B1F3A] inline-flex items-center gap-1 cursor-pointer whitespace-nowrap"
+                            className="text-xs font-semibold text-[#9A6A00] hover:text-[#1E265C] inline-flex items-center gap-1 cursor-pointer whitespace-nowrap"
                           >
                             <span>مشاهده همه</span>
                             <ArrowLeft className="w-3.5 h-3.5" />
@@ -908,7 +908,7 @@ export const HeaderAndMobileNav: React.FC<HeaderAndMobileNavProps> = ({
                         <div className="grid grid-cols-2 gap-6">
                           {activeMegaConfig.groups.map((group) => (
                             <div key={group.heading} className="space-y-2.5">
-                              <p className="text-xs font-bold text-[#0B1F3A]">{group.heading}</p>
+                              <p className="text-xs font-bold text-[#1E265C]">{group.heading}</p>
                               <ul className="space-y-2">
                                 {group.links.map((item) => (
                                   <li key={item.label}>
@@ -921,9 +921,9 @@ export const HeaderAndMobileNav: React.FC<HeaderAndMobileNavProps> = ({
                                           handleMegaNavigate('shop', { category: item.category });
                                         }
                                       }}
-                                      className="text-xs text-slate-600 hover:text-[#8F6714] transition-colors text-right flex items-center gap-1.5 cursor-pointer"
+                                      className="text-xs text-slate-600 hover:text-[#9A6A00] transition-colors text-right flex items-center gap-1.5 cursor-pointer"
                                     >
-                                      <span className="w-1.5 h-1.5 rounded-full bg-[#C9A14A] shrink-0" />
+                                      <span className="w-1.5 h-1.5 rounded-full bg-[#FDB913] shrink-0" />
                                       <span className="leading-relaxed">{item.label}</span>
                                     </button>
                                   </li>
@@ -934,21 +934,21 @@ export const HeaderAndMobileNav: React.FC<HeaderAndMobileNavProps> = ({
                         </div>
                       </div>
 
-                      <div className="pt-4 border-t border-[#EEF1F6] flex items-center justify-between text-[11px] text-slate-500">
+                      <div className="pt-4 border-t border-[#F6EEDB] flex items-center justify-between text-[11px] text-slate-500">
                         <span>تضمین اصالت سنگ‌های طبیعی شوکا + ۷ روز ضمانت بازگشت وجه</span>
                         <button
                           type="button"
                           onClick={() => handleMegaNavigate('shop', { category: 'all' })}
-                          className="font-bold text-[#0B1F3A] hover:text-[#8F6714] cursor-pointer"
+                          className="font-bold text-[#1E265C] hover:text-[#9A6A00] cursor-pointer"
                         >
                           آرشیو کامل
                         </button>
                       </div>
                     </div>
 
-                    <div className="col-span-4 p-6 bg-[#F7F8FA] border-r border-[#EEF1F6] flex flex-col justify-between">
+                    <div className="col-span-4 p-6 bg-[#FFF9E9] border-r border-[#F6EEDB] flex flex-col justify-between">
                       <div className="flex items-center justify-between mb-3">
-                        <span className="text-[11px] font-bold text-[#8F6714]">
+                        <span className="text-[11px] font-bold text-[#9A6A00]">
                           پیشنهاد برگزیده این دسته
                         </span>
                         <span className="text-[11px] text-slate-500">{featuredMegaProduct.brand}</span>
@@ -959,9 +959,9 @@ export const HeaderAndMobileNav: React.FC<HeaderAndMobileNavProps> = ({
                         onClick={() =>
                           handleMegaNavigate('product', { productId: featuredMegaProduct.id })
                         }
-                        className="group flex-1 rounded-2xl bg-white border border-[#E0E5EE] hover:border-[#C9A14A] p-4 flex flex-col justify-between text-right transition-colors cursor-pointer"
+                        className="group flex-1 rounded-2xl bg-white border border-[#E0D3BF] hover:border-[#FDB913] p-4 flex flex-col justify-between text-right transition-colors cursor-pointer"
                       >
-                        <div className="aspect-[16/10] w-full rounded-xl overflow-hidden bg-[#F7F8FA]">
+                        <div className="aspect-[16/10] w-full rounded-xl overflow-hidden bg-[#FFF9E9]">
                           <ProductVisual
                             visualType={featuredMegaProduct.visualType}
                             image={featuredMegaProduct.image}
@@ -971,14 +971,14 @@ export const HeaderAndMobileNav: React.FC<HeaderAndMobileNavProps> = ({
                         </div>
 
                         <div className="pt-3 space-y-1.5">
-                          <p className="text-xs sm:text-sm font-bold text-[#0B1F3A] group-hover:text-[#8F6714] line-clamp-1">
+                          <p className="text-xs sm:text-sm font-bold text-[#1E265C] group-hover:text-[#9A6A00] line-clamp-1">
                             {featuredMegaProduct.name}
                           </p>
                           <div className="flex items-center justify-between pt-1">
-                            <span className="text-xs font-bold text-[#0B1F3A] tabular-nums">
+                            <span className="text-xs font-bold text-[#1E265C] tabular-nums">
                               {formatToman(featuredMegaProduct.price)}
                             </span>
-                            <span className="text-[11px] font-semibold text-[#8F6714] inline-flex items-center gap-1">
+                            <span className="text-[11px] font-semibold text-[#9A6A00] inline-flex items-center gap-1">
                               <span>مشاهده</span>
                               <ChevronLeft className="w-3.5 h-3.5" />
                             </span>
@@ -994,13 +994,13 @@ export const HeaderAndMobileNav: React.FC<HeaderAndMobileNavProps> = ({
         </div>
 
         {/* Mobile Sticky App Top Bar (54px) */}
-        <div className="flex md:hidden sticky top-0 z-40 items-center justify-between px-3 h-[54px] bg-white border-b border-[#E5E8EE]">
+        <div className="flex md:hidden sticky top-0 z-40 items-center justify-between px-3 h-[54px] bg-white border-b border-[#E8DEC9]">
           <button
             type="button"
             onClick={() => onToggleMobileMenu(!mobileMenuOpen)}
             aria-label={mobileMenuOpen ? 'بستن منوی موبایل' : 'باز کردن منوی موبایل'}
             aria-expanded={mobileMenuOpen}
-            className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl text-[#0B1F3A] hover:bg-[#F4F6FA] active:scale-95 transition-transform cursor-pointer"
+            className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl text-[#1E265C] hover:bg-[#FFF9E9] active:scale-95 transition-transform cursor-pointer"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -1008,7 +1008,7 @@ export const HeaderAndMobileNav: React.FC<HeaderAndMobileNavProps> = ({
           <button
             type="button"
             onClick={() => handleMegaNavigate('home')}
-            className="flex items-center shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#C9A14A] rounded-lg"
+            className="flex items-center shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#FDB913] rounded-lg"
           >
             <ShouckaLogo compact />
           </button>
@@ -1021,7 +1021,7 @@ export const HeaderAndMobileNav: React.FC<HeaderAndMobileNavProps> = ({
             }}
             aria-label="جستجو در فروشگاه"
             aria-expanded={mobileSearchOpen}
-            className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl text-[#0B1F3A] hover:bg-[#F4F6FA] active:scale-95 transition-transform cursor-pointer"
+            className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl text-[#1E265C] hover:bg-[#FFF9E9] active:scale-95 transition-transform cursor-pointer"
           >
             {mobileSearchOpen ? <X className="w-5 h-5" /> : <Search className="w-5 h-5" />}
           </button>
@@ -1031,10 +1031,10 @@ export const HeaderAndMobileNav: React.FC<HeaderAndMobileNavProps> = ({
         {mobileSearchOpen && (
           <form
             onSubmit={handleSearchSubmitForm}
-            className="md:hidden px-3 pb-3 pt-2 bg-white border-b border-[#E5E8EE] animate-sheet-up relative"
+            className="md:hidden px-3 pb-3 pt-2 bg-white border-b border-[#E8DEC9] animate-sheet-up relative"
           >
             <div className="relative">
-              <Search className="w-4 h-4 text-[#B88928] absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <Search className="w-4 h-4 text-[#E5A408] absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="search"
                 autoComplete="off"
@@ -1045,11 +1045,11 @@ export const HeaderAndMobileNav: React.FC<HeaderAndMobileNavProps> = ({
                   setAjaxOpen(true);
                 }}
                 placeholder="جستجوی آنی سنگ طبیعی یا زیورآلات..."
-                className="w-full h-11 pr-9 pl-20 rounded-full bg-[#F4F6FA] border border-[#E0E5EE] text-sm text-[#0B1F3A] focus:outline-none focus:border-[#C9A14A]"
+                className="w-full h-11 pr-9 pl-20 rounded-full bg-[#FFF9E9] border border-[#E0D3BF] text-sm text-[#1E265C] focus:outline-none focus:border-[#FDB913]"
               />
               <button
                 type="submit"
-                className="absolute left-1.5 top-1/2 -translate-y-1/2 h-8 px-4 rounded-full bg-[#0B1F3A] text-[#E2C275] text-xs font-bold"
+                className="absolute left-1.5 top-1/2 -translate-y-1/2 h-8 px-4 rounded-full bg-[#1E265C] text-[#FDB913] text-xs font-bold"
               >
                 جستجو
               </button>
@@ -1068,13 +1068,13 @@ export const HeaderAndMobileNav: React.FC<HeaderAndMobileNavProps> = ({
           aria-label="منوی ناوبری موبایل"
         >
           <div
-            className="fixed inset-0 bg-[#071426]/50 backdrop-blur-xs transition-opacity"
+            className="fixed inset-0 bg-[#141A42]/50 backdrop-blur-xs transition-opacity"
             onClick={() => onToggleMobileMenu(false)}
           />
 
-          <div className="relative w-[84%] max-w-[330px] h-full bg-white border-l border-[#E0E5EE] shadow-2xl flex flex-col justify-between overflow-y-auto animate-drawer-rtl">
+          <div className="relative w-[84%] max-w-[330px] h-full bg-white border-l border-[#E0D3BF] shadow-2xl flex flex-col justify-between overflow-y-auto animate-drawer-rtl">
             <div>
-              <div className="flex items-center justify-between px-5 py-4 border-b border-[#1B3B66] bg-[#0B1F3A]">
+              <div className="flex items-center justify-between px-5 py-4 border-b border-[#303C82] bg-[#1E265C]">
                 <ShouckaLogo compact inverted />
                 <button
                   type="button"
@@ -1093,14 +1093,14 @@ export const HeaderAndMobileNav: React.FC<HeaderAndMobileNavProps> = ({
                     onNavigate('dashboard');
                     onToggleMobileMenu(false);
                   }}
-                  className="w-full flex items-center justify-between p-3.5 rounded-2xl bg-[#F4F6FA] border border-[#E0E5EE] hover:border-[#C9A14A] transition-colors text-right"
+                  className="w-full flex items-center justify-between p-3.5 rounded-2xl bg-[#FFF9E9] border border-[#E0D3BF] hover:border-[#FDB913] transition-colors text-right"
                 >
                   <div className="flex items-center gap-3">
-                    <span className="w-10 h-10 rounded-xl bg-[#0B1F3A] text-[#E2C275] flex items-center justify-center">
+                    <span className="w-10 h-10 rounded-xl bg-[#1E265C] text-[#FDB913] flex items-center justify-center">
                       <User className="w-5 h-5" />
                     </span>
                     <div>
-                      <p className="text-sm font-bold text-[#0B1F3A]">
+                      <p className="text-sm font-bold text-[#1E265C]">
                         {user ? user.name : 'ورود / ثبت‌نام'}
                       </p>
                       <p className="text-xs text-slate-500 mt-0.5">
@@ -1126,10 +1126,10 @@ export const HeaderAndMobileNav: React.FC<HeaderAndMobileNavProps> = ({
                         onNavigate('shop', { category: cat.id });
                         onToggleMobileMenu(false);
                       }}
-                      className="animate-menu-item w-full min-h-[44px] flex items-center justify-between px-3 py-2 rounded-xl text-sm font-medium text-[#0B1F3A] hover:bg-[#F4F6FA] hover:text-[#8F6714] transition-colors"
+                      className="animate-menu-item w-full min-h-[44px] flex items-center justify-between px-3 py-2 rounded-xl text-sm font-medium text-[#1E265C] hover:bg-[#FFF9E9] hover:text-[#9A6A00] transition-colors"
                     >
                       <span className="flex items-center gap-3">
-                        <span className="w-8 h-8 rounded-lg bg-[#F4F6FA] border border-[#E0E5EE] text-[#8F6714] flex items-center justify-center">
+                        <span className="w-8 h-8 rounded-lg bg-[#FFF9E9] border border-[#E0D3BF] text-[#9A6A00] flex items-center justify-center">
                           {cat.icon}
                         </span>
                         {cat.label}
@@ -1140,7 +1140,7 @@ export const HeaderAndMobileNav: React.FC<HeaderAndMobileNavProps> = ({
                 </div>
               </div>
 
-              <div className="px-4 py-3 border-t border-[#E0E5EE] space-y-1">
+              <div className="px-4 py-3 border-t border-[#E0D3BF] space-y-1">
                 <button
                   type="button"
                   style={{ animationDelay: '240ms' }}
@@ -1148,10 +1148,10 @@ export const HeaderAndMobileNav: React.FC<HeaderAndMobileNavProps> = ({
                     onNavigate('articles');
                     onToggleMobileMenu(false);
                   }}
-                  className="animate-menu-item w-full min-h-[44px] flex items-center justify-between px-3 py-2 rounded-xl text-sm font-medium text-[#0B1F3A] hover:bg-[#F4F6FA]"
+                  className="animate-menu-item w-full min-h-[44px] flex items-center justify-between px-3 py-2 rounded-xl text-sm font-medium text-[#1E265C] hover:bg-[#FFF9E9]"
                 >
                   <span className="flex items-center gap-3">
-                    <span className="w-8 h-8 rounded-lg bg-[#F4F6FA] border border-[#E0E5EE] text-[#8F6714] flex items-center justify-center">
+                    <span className="w-8 h-8 rounded-lg bg-[#FFF9E9] border border-[#E0D3BF] text-[#9A6A00] flex items-center justify-center">
                       <BookOpen className="w-4 h-4" />
                     </span>
                     مجله شوکا و راهنمای خرید
@@ -1166,10 +1166,10 @@ export const HeaderAndMobileNav: React.FC<HeaderAndMobileNavProps> = ({
                     onNavigate('about');
                     onToggleMobileMenu(false);
                   }}
-                  className="animate-menu-item w-full min-h-[44px] flex items-center justify-between px-3 py-2 rounded-xl text-sm font-medium text-[#0B1F3A] hover:bg-[#F4F6FA]"
+                  className="animate-menu-item w-full min-h-[44px] flex items-center justify-between px-3 py-2 rounded-xl text-sm font-medium text-[#1E265C] hover:bg-[#FFF9E9]"
                 >
                   <span className="flex items-center gap-3">
-                    <span className="w-8 h-8 rounded-lg bg-[#F4F6FA] border border-[#E0E5EE] text-[#8F6714] flex items-center justify-center">
+                    <span className="w-8 h-8 rounded-lg bg-[#FFF9E9] border border-[#E0D3BF] text-[#9A6A00] flex items-center justify-center">
                       <Info className="w-4 h-4" />
                     </span>
                     درباره شوکا
@@ -1184,10 +1184,10 @@ export const HeaderAndMobileNav: React.FC<HeaderAndMobileNavProps> = ({
                     onNavigate('faq');
                     onToggleMobileMenu(false);
                   }}
-                  className="animate-menu-item w-full min-h-[44px] flex items-center justify-between px-3 py-2 rounded-xl text-sm font-medium text-[#0B1F3A] hover:bg-[#F4F6FA]"
+                  className="animate-menu-item w-full min-h-[44px] flex items-center justify-between px-3 py-2 rounded-xl text-sm font-medium text-[#1E265C] hover:bg-[#FFF9E9]"
                 >
                   <span className="flex items-center gap-3">
-                    <span className="w-8 h-8 rounded-lg bg-[#F4F6FA] border border-[#E0E5EE] text-[#8F6714] flex items-center justify-center">
+                    <span className="w-8 h-8 rounded-lg bg-[#FFF9E9] border border-[#E0D3BF] text-[#9A6A00] flex items-center justify-center">
                       <HelpCircle className="w-4 h-4" />
                     </span>
                     سوالات متداول
@@ -1202,10 +1202,10 @@ export const HeaderAndMobileNav: React.FC<HeaderAndMobileNavProps> = ({
                     onNavigate('contact');
                     onToggleMobileMenu(false);
                   }}
-                  className="animate-menu-item w-full min-h-[44px] flex items-center justify-between px-3 py-2 rounded-xl text-sm font-medium text-[#0B1F3A] hover:bg-[#F4F6FA]"
+                  className="animate-menu-item w-full min-h-[44px] flex items-center justify-between px-3 py-2 rounded-xl text-sm font-medium text-[#1E265C] hover:bg-[#FFF9E9]"
                 >
                   <span className="flex items-center gap-3">
-                    <span className="w-8 h-8 rounded-lg bg-[#F4F6FA] border border-[#E0E5EE] text-[#8F6714] flex items-center justify-center">
+                    <span className="w-8 h-8 rounded-lg bg-[#FFF9E9] border border-[#E0D3BF] text-[#9A6A00] flex items-center justify-center">
                       <Phone className="w-4 h-4" />
                     </span>
                     تماس با ما
@@ -1215,21 +1215,21 @@ export const HeaderAndMobileNav: React.FC<HeaderAndMobileNavProps> = ({
               </div>
             </div>
 
-            <div className="p-4 border-t border-[#E0E5EE] bg-[#F4F6FA] space-y-2">
+            <div className="p-4 border-t border-[#E0D3BF] bg-[#FFF9E9] space-y-2">
               <a
                 href={`tel:${STORE_INFO.phoneLandlineRaw}`}
-                className="w-full min-h-[44px] flex items-center justify-center gap-2 rounded-xl bg-[#0B1F3A] text-white text-sm font-semibold"
+                className="w-full min-h-[44px] flex items-center justify-center gap-2 rounded-xl bg-[#1E265C] text-white text-sm font-semibold"
               >
-                <Phone className="w-4 h-4 text-[#E2C275]" />
+                <Phone className="w-4 h-4 text-[#FDB913]" />
                 <span>مشاوره خرید: <span dir="ltr">{STORE_INFO.phoneLandlineDisplay}</span></span>
               </a>
               <a
                 href={STORE_INFO.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full min-h-[40px] flex items-center justify-center gap-2 rounded-xl bg-white border border-[#E0E5EE] text-[#0B1F3A] text-xs font-semibold"
+                className="w-full min-h-[40px] flex items-center justify-center gap-2 rounded-xl bg-white border border-[#E0D3BF] text-[#1E265C] text-xs font-semibold"
               >
-                <Instagram className="w-4 h-4 text-[#B88928]" />
+                <Instagram className="w-4 h-4 text-[#E5A408]" />
                 <span>اینستاگرام: <span dir="ltr">{STORE_INFO.instagramHandle}</span></span>
               </a>
             </div>
@@ -1240,7 +1240,7 @@ export const HeaderAndMobileNav: React.FC<HeaderAndMobileNavProps> = ({
       {/* Fixed Bottom App Navigation Bar (Mobile Thumb Zone — 60px high) */}
       <nav
         aria-label="نوار پایین اپلیکیشن"
-        className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#E5E8EE] pb-safe"
+        className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#E8DEC9] pb-safe"
       >
         <div
           className={`grid ${
@@ -1251,7 +1251,7 @@ export const HeaderAndMobileNav: React.FC<HeaderAndMobileNavProps> = ({
             type="button"
             onClick={() => onNavigate('home')}
             className={`min-h-[44px] flex flex-col items-center justify-center gap-1 transition-colors cursor-pointer ${
-              currentPage === 'home' ? 'text-[#0B1F3A]' : 'text-slate-500'
+              currentPage === 'home' ? 'text-[#1E265C]' : 'text-slate-500'
             }`}
           >
             <Home className="w-5 h-5" strokeWidth={currentPage === 'home' ? 2.25 : 1.75} />
@@ -1263,7 +1263,7 @@ export const HeaderAndMobileNav: React.FC<HeaderAndMobileNavProps> = ({
             onClick={() => onNavigate('shop')}
             className={`min-h-[44px] flex flex-col items-center justify-center gap-1 transition-colors cursor-pointer ${
               currentPage === 'shop' || currentPage === 'product'
-                ? 'text-[#0B1F3A]'
+                ? 'text-[#1E265C]'
                 : 'text-slate-500'
             }`}
           >
@@ -1280,13 +1280,13 @@ export const HeaderAndMobileNav: React.FC<HeaderAndMobileNavProps> = ({
             aria-label={`سبد خرید (${toPersianDigits(cartCount)} کالا)`}
             className={`min-h-[44px] flex flex-col items-center justify-center gap-1 cursor-pointer relative transition-colors ${
               currentPage === 'cart' || currentPage === 'checkout' || currentPage === 'thank-you'
-                ? 'text-[#0B1F3A]'
+                ? 'text-[#1E265C]'
                 : 'text-slate-700'
             }`}
           >
             <span className="relative flex items-center justify-center">
               <ShoppingBag
-                className="w-5 h-5 text-[#B88928]"
+                className="w-5 h-5 text-[#E5A408]"
                 strokeWidth={
                   currentPage === 'cart' || currentPage === 'checkout' || currentPage === 'thank-you'
                     ? 2.25
@@ -1294,12 +1294,12 @@ export const HeaderAndMobileNav: React.FC<HeaderAndMobileNavProps> = ({
                 }
               />
               {cartCount > 0 && (
-                <span className="absolute -top-1.5 -left-2.5 min-w-[18px] h-[18px] px-1 rounded-full bg-[#0B1F3A] text-[#E2C275] text-[10px] font-bold flex items-center justify-center tabular-nums">
+                <span className="absolute -top-1.5 -left-2.5 min-w-[18px] h-[18px] px-1 rounded-full bg-[#1E265C] text-[#FDB913] text-[10px] font-bold flex items-center justify-center tabular-nums">
                   {toPersianDigits(cartCount)}
                 </span>
               )}
             </span>
-            <span className="text-[11px] font-semibold text-[#0B1F3A] whitespace-nowrap">سبد خرید</span>
+            <span className="text-[11px] font-semibold text-[#1E265C] whitespace-nowrap">سبد خرید</span>
           </button>
 
           {currentPage === 'shop' && (
@@ -1308,7 +1308,7 @@ export const HeaderAndMobileNav: React.FC<HeaderAndMobileNavProps> = ({
               onClick={onToggleShopFilters}
               aria-expanded={shopFiltersOpen}
               className={`min-h-[44px] flex flex-col items-center justify-center gap-1 transition-colors cursor-pointer ${
-                shopFiltersOpen ? 'text-[#0B1F3A]' : 'text-slate-500'
+                shopFiltersOpen ? 'text-[#1E265C]' : 'text-slate-500'
               }`}
             >
               <Filter className="w-5 h-5" strokeWidth={shopFiltersOpen ? 2.25 : 1.75} />
@@ -1320,7 +1320,7 @@ export const HeaderAndMobileNav: React.FC<HeaderAndMobileNavProps> = ({
             type="button"
             onClick={() => onNavigate('dashboard')}
             className={`min-h-[44px] flex flex-col items-center justify-center gap-1 transition-colors cursor-pointer ${
-              currentPage === 'dashboard' ? 'text-[#0B1F3A]' : 'text-slate-500'
+              currentPage === 'dashboard' ? 'text-[#1E265C]' : 'text-slate-500'
             }`}
           >
             <User className="w-5 h-5" strokeWidth={currentPage === 'dashboard' ? 2.25 : 1.75} />

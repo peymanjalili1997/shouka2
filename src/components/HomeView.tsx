@@ -120,9 +120,9 @@ const CleanProductCard: React.FC<CleanProductCardProps> = ({
   const stockMetrics = showStockBar ? getStockSaleMetrics(product.stock, product.reviewCount) : null;
 
   return (
-    <article className="group h-full flex flex-col justify-between bg-white rounded-2xl border border-[#E5E8EE] hover:border-[#C9A14A] p-3 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_30px_-18px_rgba(11,31,58,0.22)]">
+    <article className="group h-full flex flex-col justify-between bg-white rounded-2xl border border-[#E8DEC9] hover:border-[#FDB913] p-3 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_30px_-18px_rgba(30,38,92,0.22)]">
       {/* Crisp Square Image Frame */}
-      <div className="relative aspect-square rounded-xl bg-[#F7F8FA] overflow-hidden">
+      <div className="relative aspect-square rounded-xl bg-[#FFF9E9] overflow-hidden">
         <button
           type="button"
           onClick={onSelect}
@@ -138,7 +138,7 @@ const CleanProductCard: React.FC<CleanProductCardProps> = ({
         </button>
 
         {discountPercent > 0 && (
-          <span className="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-md bg-[#0B1F3A] text-[#E2C275] text-[10px] font-bold tabular-nums pointer-events-none">
+          <span className="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-md bg-[#1E265C] text-[#FDB913] text-[10px] font-bold tabular-nums pointer-events-none">
             {toPersianDigits(discountPercent)}٪-
           </span>
         )}
@@ -153,8 +153,8 @@ const CleanProductCard: React.FC<CleanProductCardProps> = ({
           }
           className={`absolute top-2.5 left-2.5 w-8 h-8 rounded-full border flex items-center justify-center transition-colors cursor-pointer ${
             isWish
-              ? 'bg-[#0B1F3A] border-[#0B1F3A] text-[#E2C275]'
-              : 'bg-white/95 border-[#E0E5EE] text-slate-500 hover:text-[#8F6714] hover:border-[#C9A14A]'
+              ? 'bg-[#1E265C] border-[#1E265C] text-[#FDB913]'
+              : 'bg-white/95 border-[#E0D3BF] text-slate-500 hover:text-[#9A6A00] hover:border-[#FDB913]'
           }`}
         >
           <Heart className="w-3.5 h-3.5" fill={isWish ? 'currentColor' : 'none'} />
@@ -168,7 +168,7 @@ const CleanProductCard: React.FC<CleanProductCardProps> = ({
           onClick={onSelect}
           className="cursor-pointer"
         >
-          <h3 className="text-xs sm:text-[13px] font-bold text-[#0B1F3A] group-hover:text-[#8F6714] transition-colors line-clamp-2 leading-snug min-h-[34px]">
+          <h3 className="text-xs sm:text-[13px] font-bold text-[#1E265C] group-hover:text-[#9A6A00] transition-colors line-clamp-2 leading-snug min-h-[34px]">
             {product.name}
           </h3>
         </button>
@@ -180,7 +180,7 @@ const CleanProductCard: React.FC<CleanProductCardProps> = ({
                 {toPersianDigits(String(Math.round(product.oldPrice)).replace(/\B(?=(\d{3})+(?!\d))/g, '٬'))}
               </span>
             )}
-            <span className="text-xs sm:text-[13px] font-extrabold text-[#0B1F3A] tabular-nums">
+            <span className="text-xs sm:text-[13px] font-extrabold text-[#1E265C] tabular-nums">
               {formatToman(product.price)}
             </span>
           </div>
@@ -189,15 +189,15 @@ const CleanProductCard: React.FC<CleanProductCardProps> = ({
             <div className="space-y-1 text-right pt-0.5">
               <div className="flex items-center justify-between text-[10px] font-medium text-slate-500 tabular-nums">
                 <span>
-                  فروخته شده: <strong className="text-[#0B1F3A]">{toPersianDigits(stockMetrics.sold)}</strong>
+                  فروخته شده: <strong className="text-[#1E265C]">{toPersianDigits(stockMetrics.sold)}</strong>
                 </span>
                 <span>
-                  باقی‌مانده: <strong className="text-[#8F6714]">{toPersianDigits(stockMetrics.remaining)}</strong>
+                  باقی‌مانده: <strong className="text-[#9A6A00]">{toPersianDigits(stockMetrics.remaining)}</strong>
                 </span>
               </div>
-              <div className="h-1.5 w-full rounded-full bg-[#E6ECF5] overflow-hidden">
+              <div className="h-1.5 w-full rounded-full bg-[#F2E6CD] overflow-hidden">
                 <div
-                  className="h-full rounded-full bg-gradient-to-l from-[#C9A14A] to-[#0B1F3A]"
+                  className="h-full rounded-full bg-gradient-to-l from-[#FDB913] to-[#1E265C]"
                   style={{ width: `${stockMetrics.percentSold}%` }}
                 />
               </div>
@@ -208,7 +208,7 @@ const CleanProductCard: React.FC<CleanProductCardProps> = ({
             type="button"
             onClick={onQuickAdd}
             disabled={product.stock <= 0}
-            className="w-full h-9 rounded-full bg-[#F4F6FA] hover:bg-[#0B1F3A] text-[#0B1F3A] hover:text-[#E2C275] border border-[#E0E5EE] hover:border-[#0B1F3A] text-[11px] font-bold inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer disabled:opacity-50"
+            className="w-full h-9 rounded-full bg-[#FFF9E9] hover:bg-[#1E265C] text-[#1E265C] hover:text-[#FDB913] border border-[#E0D3BF] hover:border-[#1E265C] text-[11px] font-bold inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer disabled:opacity-50"
           >
             <ShoppingBag className="w-3.5 h-3.5" />
             <span>افزودن به سبد</span>
@@ -266,9 +266,9 @@ const SideBannerShelf: React.FC<SideBannerShelfProps> = ({
 
   const bannerCard = (
     <div className="lg:col-span-3 flex">
-      <div className="w-full rounded-[32px] bg-[#F5F7FA] border border-[#E5E8EE] p-5 flex flex-col items-center justify-between text-center">
-        <div className="w-full aspect-[4/5] max-h-[240px] rounded-t-full rounded-b-2xl bg-white border border-[#E9D9AA] p-2 overflow-hidden shadow-[0_12px_28px_-20px_rgba(11,31,58,0.28)]">
-          <div className="w-full h-full rounded-t-full rounded-b-xl overflow-hidden bg-[#F7F8FA]">
+      <div className="w-full rounded-[32px] bg-[#FFF9E9] border border-[#E8DEC9] p-5 flex flex-col items-center justify-between text-center">
+        <div className="w-full aspect-[4/5] max-h-[240px] rounded-t-full rounded-b-2xl bg-white border border-[#D7BA98] p-2 overflow-hidden shadow-[0_12px_28px_-20px_rgba(30,38,92,0.28)]">
+          <div className="w-full h-full rounded-t-full rounded-b-xl overflow-hidden bg-[#FFF9E9]">
             <img
               src={resolveAssetPath(bannerImage)}
               alt={bannerAlt}
@@ -279,7 +279,7 @@ const SideBannerShelf: React.FC<SideBannerShelfProps> = ({
         </div>
 
         <div className="mt-4 space-y-1.5">
-          <h3 className="text-lg font-black text-[#0B1F3A]">{title}</h3>
+          <h3 className="text-lg font-black text-[#1E265C]">{title}</h3>
           <p dir="ltr" className="text-[11px] font-medium tracking-wider text-slate-400">
             {subtitleEn}
           </p>
@@ -288,7 +288,7 @@ const SideBannerShelf: React.FC<SideBannerShelfProps> = ({
         <button
           type="button"
           onClick={onViewAll}
-          className="mt-4 h-9 px-5 rounded-full bg-[#C9A14A] hover:bg-[#B88928] text-white text-xs font-bold inline-flex items-center justify-center transition-colors cursor-pointer whitespace-nowrap"
+          className="mt-4 h-9 px-5 rounded-full bg-[#FDB913] hover:bg-[#E5A408] text-[#1E265C] text-xs font-bold inline-flex items-center justify-center transition-colors cursor-pointer whitespace-nowrap"
         >
           مشاهده محصولات
         </button>
@@ -298,9 +298,9 @@ const SideBannerShelf: React.FC<SideBannerShelfProps> = ({
 
   const carouselCol = (
     <div className="lg:col-span-9 flex flex-col justify-between min-w-0">
-      <div className="flex items-center justify-between gap-4 mb-4 pb-2 border-b border-[#E5E8EE]">
-        <div className="inline-flex items-center gap-2.5 text-[#0B1F3A]">
-          <span className="w-8 h-8 rounded-full bg-[#F4F6FA] border border-[#E9D9AA] text-[#8F6714] flex items-center justify-center shrink-0">
+      <div className="flex items-center justify-between gap-4 mb-4 pb-2 border-b border-[#E8DEC9]">
+        <div className="inline-flex items-center gap-2.5 text-[#1E265C]">
+          <span className="w-8 h-8 rounded-full bg-[#FFF9E9] border border-[#D7BA98] text-[#9A6A00] flex items-center justify-center shrink-0">
             {icon}
           </span>
           <h2 className="text-base sm:text-lg font-extrabold">{title}</h2>
@@ -311,7 +311,7 @@ const SideBannerShelf: React.FC<SideBannerShelfProps> = ({
             type="button"
             onClick={() => scrollStrip('prev')}
             aria-label={`${title} - قبلی`}
-            className="w-9 h-9 rounded-full border border-[#E0E5EE] bg-white hover:border-[#C9A14A] text-[#0B1F3A] flex items-center justify-center transition-colors cursor-pointer"
+            className="w-9 h-9 rounded-full border border-[#E0D3BF] bg-white hover:border-[#FDB913] text-[#1E265C] flex items-center justify-center transition-colors cursor-pointer"
           >
             <ChevronRight className="w-4 h-4" />
           </button>
@@ -319,7 +319,7 @@ const SideBannerShelf: React.FC<SideBannerShelfProps> = ({
             type="button"
             onClick={() => scrollStrip('next')}
             aria-label={`${title} - بعدی`}
-            className="w-9 h-9 rounded-full border border-[#E0E5EE] bg-white hover:border-[#C9A14A] text-[#0B1F3A] flex items-center justify-center transition-colors cursor-pointer"
+            className="w-9 h-9 rounded-full border border-[#E0D3BF] bg-white hover:border-[#FDB913] text-[#1E265C] flex items-center justify-center transition-colors cursor-pointer"
           >
             <ChevronLeft className="w-4 h-4" />
           </button>
@@ -352,7 +352,7 @@ const SideBannerShelf: React.FC<SideBannerShelfProps> = ({
   return (
     <section id={id} className="relative overflow-hidden py-2">
       <OrnamentalMandala
-        className={`hidden xl:block absolute top-1/2 -translate-y-1/2 w-[300px] h-[300px] text-[#C9A14A]/25 ${
+        className={`hidden xl:block absolute top-1/2 -translate-y-1/2 w-[300px] h-[300px] text-[#FDB913]/25 ${
           bannerSide === 'right' ? '-left-36' : '-right-36'
         }`}
       />
@@ -491,17 +491,17 @@ export const HomeView: React.FC<HomeViewProps> = ({
 
   const trustMarkers = [
     {
-      icon: <Truck className="w-10 h-10 text-[#0B1F3A]" strokeWidth={1.35} />,
+      icon: <Truck className="w-10 h-10 text-[#1E265C]" strokeWidth={1.35} />,
       title: 'ارسال به سراسر ایران',
       desc: 'ارسال بیمه‌شده با بسته‌بندی کادویی فاخر و پیک اختصاصی رایگان برای سفارش‌های بالای ۳ میلیون تومان.',
     },
     {
-      icon: <Gem className="w-10 h-10 text-[#0B1F3A]" strokeWidth={1.35} />,
+      icon: <Gem className="w-10 h-10 text-[#1E265C]" strokeWidth={1.35} />,
       title: 'تضمین اصالت سنگ طبیعی',
       desc: 'تمامی محصولات با سنگ‌های قیمتی و نیمه‌قیمتی اصل و مروارید آب شیرین همراه با کارت اصالت ارائه می‌شوند.',
     },
     {
-      icon: <Award className="w-10 h-10 text-[#0B1F3A]" strokeWidth={1.35} />,
+      icon: <Award className="w-10 h-10 text-[#1E265C]" strokeWidth={1.35} />,
       title: 'تضمین خاص‌ترین طرح',
       desc: 'طراحی اختصاصی و دست‌ساز شوکا با ۷ روز ضمانت تعویض سایز و بازگشت وجه در کمال اطمینان.',
     },
@@ -510,9 +510,9 @@ export const HomeView: React.FC<HomeViewProps> = ({
   return (
     <div className="space-y-14 md:space-y-20 pb-12">
       {/* 1. Asymmetric Editorial Hero Band (White / Navy / Gold) */}
-      <section className="relative bg-[#F5F7FA] overflow-hidden pt-6 pb-14 md:pt-8 md:pb-20 border-b border-[#E5E8EE]">
-        <OrnamentalMandala className="hidden lg:block absolute -top-20 -right-28 w-[340px] h-[340px] text-[#C9A14A]/20" />
-        <OrnamentalMandala className="hidden lg:block absolute -bottom-28 -left-24 w-[320px] h-[320px] text-[#0B1F3A]/10" />
+      <section className="relative bg-[#FFF9E9] overflow-hidden pt-6 pb-14 md:pt-8 md:pb-20 border-b border-[#E8DEC9]">
+        <OrnamentalMandala className="hidden lg:block absolute -top-20 -right-28 w-[340px] h-[340px] text-[#FDB913]/20" />
+        <OrnamentalMandala className="hidden lg:block absolute -bottom-28 -left-24 w-[320px] h-[320px] text-[#1E265C]/10" />
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 md:px-6">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
@@ -523,11 +523,11 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 heroDirection === 'next' ? 'animate-hero-text-next' : 'animate-hero-text-prev'
               }`}
             >
-              <p className="text-xs sm:text-sm font-bold text-[#8F6714] tracking-wide">
+              <p className="text-xs sm:text-sm font-bold text-[#9A6A00] tracking-wide">
                 {currentSlide.kicker}
               </p>
 
-              <h1 className="text-2xl sm:text-4xl lg:text-[2.65rem] font-black text-[#0B1F3A] leading-[1.28] whitespace-pre-line text-balance">
+              <h1 className="text-2xl sm:text-4xl lg:text-[2.65rem] font-black text-[#1E265C] leading-[1.28] whitespace-pre-line text-balance">
                 {currentSlide.title}
               </h1>
 
@@ -545,7 +545,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                       onNavigate('shop', { category: currentSlide.targetCategory ?? 'all' });
                     }
                   }}
-                  className="min-h-[44px] sm:min-h-[46px] px-5 sm:px-7 py-2.5 rounded-full bg-[#C9A14A] hover:bg-[#B88928] text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 transition-colors cursor-pointer shadow-[0_12px_26px_-14px_rgba(143,103,20,0.65)] whitespace-nowrap"
+                  className="min-h-[44px] sm:min-h-[46px] px-5 sm:px-7 py-2.5 rounded-full bg-[#FDB913] hover:bg-[#E5A408] text-[#1E265C] text-xs sm:text-sm font-bold inline-flex items-center gap-2 transition-colors cursor-pointer shadow-[0_12px_26px_-14px_rgba(253,185,19,0.65)] whitespace-nowrap"
                 >
                   <span>{currentSlide.cta}</span>
                   <ArrowLeft className="w-4 h-4" />
@@ -554,7 +554,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 <button
                   type="button"
                   onClick={() => onNavigate('shop')}
-                  className="min-h-[44px] sm:min-h-[46px] px-5 sm:px-6 py-2.5 rounded-full bg-white hover:bg-[#0B1F3A] hover:text-[#E2C275] border border-[#0B1F3A]/20 text-[#0B1F3A] text-xs sm:text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap"
+                  className="min-h-[44px] sm:min-h-[46px] px-5 sm:px-6 py-2.5 rounded-full bg-white hover:bg-[#1E265C] hover:text-[#FDB913] border border-[#1E265C]/20 text-[#1E265C] text-xs sm:text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap"
                 >
                   آرشیو فروشگاه
                 </button>
@@ -572,7 +572,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                       aria-label={`اسلاید ${toPersianDigits(idx + 1)}`}
                       onClick={() => goToSlide(idx, idx >= heroIndex ? 'next' : 'prev')}
                       className={`h-2 rounded-full transition-all cursor-pointer ${
-                        idx === heroIndex ? 'w-7 bg-[#0B1F3A]' : 'w-2 bg-[#C9A14A]/45 hover:bg-[#C9A14A]'
+                        idx === heroIndex ? 'w-7 bg-[#1E265C]' : 'w-2 bg-[#FDB913]/45 hover:bg-[#FDB913]'
                       }`}
                     />
                   ))}
@@ -582,7 +582,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                     type="button"
                     onClick={() => goToSlide(heroIndex - 1, 'prev')}
                     aria-label="اسلاید قبلی"
-                    className="w-8 h-8 rounded-full border border-[#E0E5EE] bg-white hover:border-[#C9A14A] text-[#0B1F3A] flex items-center justify-center cursor-pointer"
+                    className="w-8 h-8 rounded-full border border-[#E0D3BF] bg-white hover:border-[#FDB913] text-[#1E265C] flex items-center justify-center cursor-pointer"
                   >
                     <ChevronRight className="w-3.5 h-3.5" />
                   </button>
@@ -590,7 +590,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                     type="button"
                     onClick={() => goToSlide(heroIndex + 1, 'next')}
                     aria-label="اسلاید بعدی"
-                    className="w-8 h-8 rounded-full border border-[#E0E5EE] bg-white hover:border-[#C9A14A] text-[#0B1F3A] flex items-center justify-center cursor-pointer"
+                    className="w-8 h-8 rounded-full border border-[#E0D3BF] bg-white hover:border-[#FDB913] text-[#1E265C] flex items-center justify-center cursor-pointer"
                   >
                     <ChevronLeft className="w-3.5 h-3.5" />
                   </button>
@@ -604,11 +604,11 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 {/* Offset Navy & Gold Arch Frame */}
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 -top-1 right-4 -left-2 bottom-4 rounded-t-[210px] rounded-b-[28px] border border-[#0B1F3A]/20 pointer-events-none"
+                  className="absolute inset-0 -top-1 right-4 -left-2 bottom-4 rounded-t-[210px] rounded-b-[28px] border border-[#1E265C]/20 pointer-events-none"
                 />
 
-                <div className="relative aspect-[4/4.15] rounded-t-[210px] rounded-b-[26px] bg-[#0B1F3A] p-2.5 shadow-[0_28px_60px_-24px_rgba(11,31,58,0.45)] overflow-hidden">
-                  <div className="w-full h-full rounded-t-[200px] rounded-b-[18px] overflow-hidden border border-[#C9A14A]/55 bg-[#071426]">
+                <div className="relative aspect-[4/4.15] rounded-t-[210px] rounded-b-[26px] bg-[#1E265C] p-2.5 shadow-[0_28px_60px_-24px_rgba(30,38,92,0.45)] overflow-hidden">
+                  <div className="w-full h-full rounded-t-[200px] rounded-b-[18px] overflow-hidden border border-[#FDB913]/55 bg-[#141A42]">
                     <img
                       key={`hero-main-${currentSlide.id}`}
                       src={resolveAssetPath(currentSlide.image)}
@@ -619,7 +619,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 </div>
 
                 {/* Floating Circular Secondary Jewelry Medallion */}
-                <div className="absolute -bottom-4 right-0 sm:-right-6 w-22 h-22 sm:w-26 sm:h-26 rounded-full bg-white p-1.5 shadow-[0_18px_38px_-14px_rgba(11,31,58,0.35)] border border-[#E9D9AA]">
+                <div className="absolute -bottom-4 right-0 sm:-right-6 w-22 h-22 sm:w-26 sm:h-26 rounded-full bg-white p-1.5 shadow-[0_18px_38px_-14px_rgba(30,38,92,0.35)] border border-[#D7BA98]">
                   <img
                     key={`hero-inset-${currentSlide.id}`}
                     src={resolveAssetPath(currentSlide.insetImage)}
@@ -635,22 +635,22 @@ export const HomeView: React.FC<HomeViewProps> = ({
 
       {/* 2. Four Arch Category Showcase Cards with Subtle Mandala Flanks */}
       <section aria-label="دسته‌بندی‌های اصلی" className="relative overflow-hidden py-2">
-        <OrnamentalMandala className="hidden lg:block absolute top-1/2 -translate-y-1/2 -right-32 w-[310px] h-[310px] text-[#C9A14A]/30" />
-        <OrnamentalMandala className="hidden lg:block absolute top-1/2 -translate-y-1/2 -left-32 w-[310px] h-[310px] text-[#0B1F3A]/15" />
+        <OrnamentalMandala className="hidden lg:block absolute top-1/2 -translate-y-1/2 -right-32 w-[310px] h-[310px] text-[#FDB913]/30" />
+        <OrnamentalMandala className="hidden lg:block absolute top-1/2 -translate-y-1/2 -left-32 w-[310px] h-[310px] text-[#1E265C]/15" />
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 md:px-6 space-y-6">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
             {archCategories.map((cat) => (
               <div
                 key={cat.id}
-                className="group rounded-[28px] bg-[#F7F8FA] border border-[#E5E8EE] hover:border-[#C9A14A] p-4 sm:p-5 flex flex-col items-center text-center transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_18px_36px_-22px_rgba(11,31,58,0.24)]"
+                className="group rounded-[28px] bg-[#FFF9E9] border border-[#E8DEC9] hover:border-[#FDB913] p-4 sm:p-5 flex flex-col items-center text-center transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_18px_36px_-22px_rgba(30,38,92,0.24)]"
               >
                 <button
                   type="button"
                   onClick={() => onNavigate('shop', { category: cat.id })}
-                  className="w-full aspect-square max-w-[180px] rounded-t-full rounded-b-2xl bg-white border border-[#E5E8EE] group-hover:border-[#E9D9AA] p-2 overflow-hidden cursor-pointer transition-colors"
+                  className="w-full aspect-square max-w-[180px] rounded-t-full rounded-b-2xl bg-white border border-[#E8DEC9] group-hover:border-[#D7BA98] p-2 overflow-hidden cursor-pointer transition-colors"
                 >
-                  <div className="w-full h-full rounded-t-full rounded-b-xl overflow-hidden bg-[#F7F8FA]">
+                  <div className="w-full h-full rounded-t-full rounded-b-xl overflow-hidden bg-[#FFF9E9]">
                     <img
                       src={resolveAssetPath(cat.image)}
                       alt={cat.title}
@@ -660,7 +660,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                   </div>
                 </button>
 
-                <h2 className="mt-4 text-sm sm:text-base font-extrabold text-[#0B1F3A]">
+                <h2 className="mt-4 text-sm sm:text-base font-extrabold text-[#1E265C]">
                   {cat.title}
                 </h2>
                 <p dir="ltr" className="text-[11px] font-medium text-slate-400 tracking-wide mt-0.5">
@@ -670,7 +670,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 <button
                   type="button"
                   onClick={() => onNavigate('shop', { category: cat.id })}
-                  className="mt-3.5 h-8 px-4 rounded-full bg-white group-hover:bg-[#0B1F3A] border border-[#E0E5EE] group-hover:border-[#0B1F3A] text-[#0B1F3A] group-hover:text-[#E2C275] text-[11px] font-bold transition-colors cursor-pointer whitespace-nowrap"
+                  className="mt-3.5 h-8 px-4 rounded-full bg-white group-hover:bg-[#1E265C] border border-[#E0D3BF] group-hover:border-[#1E265C] text-[#1E265C] group-hover:text-[#FDB913] text-[11px] font-bold transition-colors cursor-pointer whitespace-nowrap"
                 >
                   مشاهده محصولات
                 </button>
@@ -678,18 +678,18 @@ export const HomeView: React.FC<HomeViewProps> = ({
             ))}
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 pt-1 text-xs font-semibold text-[#0B1F3A]/80">
+          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 pt-1 text-xs font-semibold text-[#1E265C]/80">
             {extraCategories.map((c, idx) => (
               <React.Fragment key={c.id}>
                 <button
                   type="button"
                   onClick={() => onNavigate('shop', { category: c.id })}
-                  className="hover:text-[#8F6714] transition-colors cursor-pointer whitespace-nowrap"
+                  className="hover:text-[#9A6A00] transition-colors cursor-pointer whitespace-nowrap"
                 >
                   {c.label}
                 </button>
                 {idx < extraCategories.length - 1 && (
-                  <span className="text-[#C9A14A]" aria-hidden="true">·</span>
+                  <span className="text-[#FDB913]" aria-hidden="true">·</span>
                 )}
               </React.Fragment>
             ))}
@@ -699,12 +699,12 @@ export const HomeView: React.FC<HomeViewProps> = ({
 
       {/* 3. Flash Sale Showcase with Title Right, Countdown Center, Arrows Left */}
       <section id="home-special-offers" className="max-w-7xl mx-auto px-4 md:px-6">
-        <div className="rounded-[32px] bg-[#F7F8FA] border border-[#E5E8EE] px-4 py-7 sm:p-8 lg:p-10">
-          <div className="flex flex-col gap-5 mb-7 pb-5 border-b border-[#E5E8EE]">
+        <div className="rounded-[32px] bg-[#FFF9E9] border border-[#E8DEC9] px-4 py-7 sm:p-8 lg:p-10">
+          <div className="flex flex-col gap-5 mb-7 pb-5 border-b border-[#E8DEC9]">
             <div className="flex flex-col md:flex-row items-center justify-between gap-4">
               {/* Title on Right (RTL Start) */}
               <div className="text-center md:text-right w-full md:w-auto">
-                <h2 className="text-xl sm:text-2xl font-black text-[#0B1F3A]">
+                <h2 className="text-xl sm:text-2xl font-black text-[#1E265C]">
                   حراجی‌های فروشگاه شوکا
                 </h2>
                 <p className="text-xs text-slate-500 mt-1">
@@ -722,9 +722,9 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 ].map((unit) => (
                   <div
                     key={unit.label}
-                    className="w-13 h-13 sm:w-14 sm:h-14 rounded-xl bg-[#0B1F3A] border border-[#1B3B66] flex flex-col items-center justify-center shadow-[0_8px_20px_-10px_rgba(11,31,58,0.45)]"
+                    className="w-13 h-13 sm:w-14 sm:h-14 rounded-xl bg-[#1E265C] border border-[#303C82] flex flex-col items-center justify-center shadow-[0_8px_20px_-10px_rgba(30,38,92,0.45)]"
                   >
-                    <span className="text-sm sm:text-base font-extrabold text-[#E2C275] leading-none tabular-nums">
+                    <span className="text-sm sm:text-base font-extrabold text-[#FDB913] leading-none tabular-nums">
                       {unit.val}
                     </span>
                     <span className="text-[9px] sm:text-[10px] text-white/80 mt-1">{unit.label}</span>
@@ -738,7 +738,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                   type="button"
                   onClick={() => scrollDeals('prev')}
                   aria-label="پیشنهاد قبلی"
-                  className="w-9 h-9 rounded-full border border-[#E0E5EE] bg-white hover:border-[#C9A14A] text-[#0B1F3A] flex items-center justify-center transition-colors cursor-pointer"
+                  className="w-9 h-9 rounded-full border border-[#E0D3BF] bg-white hover:border-[#FDB913] text-[#1E265C] flex items-center justify-center transition-colors cursor-pointer"
                 >
                   <ChevronRight className="w-4 h-4" />
                 </button>
@@ -746,7 +746,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                   type="button"
                   onClick={() => scrollDeals('next')}
                   aria-label="پیشنهاد بعدی"
-                  className="w-9 h-9 rounded-full border border-[#E0E5EE] bg-white hover:border-[#C9A14A] text-[#0B1F3A] flex items-center justify-center transition-colors cursor-pointer"
+                  className="w-9 h-9 rounded-full border border-[#E0D3BF] bg-white hover:border-[#FDB913] text-[#1E265C] flex items-center justify-center transition-colors cursor-pointer"
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </button>
@@ -781,7 +781,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
             <button
               type="button"
               onClick={() => onNavigate('shop')}
-              className="h-9 px-6 rounded-full bg-white hover:bg-[#0B1F3A] border border-[#E0E5EE] hover:border-[#0B1F3A] text-[#0B1F3A] hover:text-[#E2C275] text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+              className="h-9 px-6 rounded-full bg-white hover:bg-[#1E265C] border border-[#E0D3BF] hover:border-[#1E265C] text-[#1E265C] hover:text-[#FDB913] text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
             >
               <span>مشاهده همه تخفیف‌ها</span>
               <ArrowLeft className="w-3.5 h-3.5" />
@@ -797,22 +797,22 @@ export const HomeView: React.FC<HomeViewProps> = ({
           <button
             type="button"
             onClick={() => onNavigate('shop', { category: 'bracelets' })}
-            className="group relative rounded-[28px] overflow-hidden bg-[#0B1F3A] border border-[#1B3B66] min-h-[210px] sm:min-h-[230px] p-6 sm:p-8 flex items-center justify-between gap-4 text-right cursor-pointer shadow-[0_18px_40px_-24px_rgba(11,31,58,0.5)]"
+            className="group relative rounded-[28px] overflow-hidden bg-[#1E265C] border border-[#303C82] min-h-[210px] sm:min-h-[230px] p-6 sm:p-8 flex items-center justify-between gap-4 text-right cursor-pointer shadow-[0_18px_40px_-24px_rgba(30,38,92,0.5)]"
           >
             <div className="relative z-10 space-y-2.5 max-w-[60%]">
-              <p className="text-[11px] font-bold text-[#E2C275] tracking-wide">کالکشن منتخب شوکا</p>
+              <p className="text-[11px] font-bold text-[#FDB913] tracking-wide">کالکشن منتخب شوکا</p>
               <h3 className="text-lg sm:text-xl font-black text-white leading-snug">
                 زیبایی لاجورد و کریزوکولا
               </h3>
               <p className="text-xs text-white/75 leading-6">
                 ترکیب اصیل سنگ‌های طبیعی آبی و فیروزه‌ای با یراق طلایی ثابت
               </p>
-              <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#E2C275] pt-1 group-hover:gap-2.5 transition-all">
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#FDB913] pt-1 group-hover:gap-2.5 transition-all">
                 <span>خرید دستبندها</span>
                 <ArrowLeft className="w-3.5 h-3.5" />
               </span>
             </div>
-            <div className="w-28 h-28 sm:w-36 sm:h-36 rounded-t-full rounded-b-2xl border border-[#C9A14A]/50 p-1.5 bg-[#112A4C] shrink-0 overflow-hidden">
+            <div className="w-28 h-28 sm:w-36 sm:h-36 rounded-t-full rounded-b-2xl border border-[#FDB913]/50 p-1.5 bg-[#263070] shrink-0 overflow-hidden">
               <img
                 src={resolveAssetPath(IMG.lapisPearl)}
                 alt="کالکشن دستبند لاجورد و صدف شوکا"
@@ -826,22 +826,22 @@ export const HomeView: React.FC<HomeViewProps> = ({
           <button
             type="button"
             onClick={() => onNavigate('shop', { category: 'rings' })}
-            className="group relative rounded-[28px] overflow-hidden bg-[#F5F7FA] border border-[#E5E8EE] hover:border-[#C9A14A] min-h-[210px] sm:min-h-[230px] p-6 sm:p-8 flex items-center justify-between gap-4 text-right cursor-pointer transition-colors"
+            className="group relative rounded-[28px] overflow-hidden bg-[#FFF9E9] border border-[#E8DEC9] hover:border-[#FDB913] min-h-[210px] sm:min-h-[230px] p-6 sm:p-8 flex items-center justify-between gap-4 text-right cursor-pointer transition-colors"
           >
             <div className="relative z-10 space-y-2.5 max-w-[60%]">
-              <p className="text-[11px] font-bold text-[#8F6714] tracking-wide">ظرافت دست‌ساز</p>
-              <h3 className="text-lg sm:text-xl font-black text-[#0B1F3A] leading-snug">
+              <p className="text-[11px] font-bold text-[#9A6A00] tracking-wide">ظرافت دست‌ساز</p>
+              <h3 className="text-lg sm:text-xl font-black text-[#1E265C] leading-snug">
                 انگشترهای طلایی و مروارید
               </h3>
               <p className="text-xs text-slate-600 leading-6">
                 طراحی‌های ماندگار برای درخشش روزمره و مهمانی‌های خاص
               </p>
-              <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0B1F3A] group-hover:text-[#8F6714] pt-1 group-hover:gap-2.5 transition-all">
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1E265C] group-hover:text-[#9A6A00] pt-1 group-hover:gap-2.5 transition-all">
                 <span>مشاهده انگشترها</span>
                 <ArrowLeft className="w-3.5 h-3.5" />
               </span>
             </div>
-            <div className="w-28 h-28 sm:w-36 sm:h-36 rounded-full border border-[#E9D9AA] p-1.5 bg-white shrink-0 overflow-hidden shadow-sm">
+            <div className="w-28 h-28 sm:w-36 sm:h-36 rounded-full border border-[#D7BA98] p-1.5 bg-white shrink-0 overflow-hidden shadow-sm">
               <img
                 src={resolveAssetPath(IMG.ringFlower)}
                 alt="انگشتر گل مارپیچ و مروارید شوکا"
@@ -900,7 +900,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
               key={banner.category}
               type="button"
               onClick={() => onNavigate('shop', { category: banner.category })}
-              className="group relative aspect-[16/10] rounded-[24px] overflow-hidden bg-[#0B1F3A] border border-[#E5E8EE] hover:border-[#C9A14A] text-right cursor-pointer transition-all hover:-translate-y-0.5 hover:shadow-[0_18px_36px_-22px_rgba(11,31,58,0.45)]"
+              className="group relative aspect-[16/10] rounded-[24px] overflow-hidden bg-[#1E265C] border border-[#E8DEC9] hover:border-[#FDB913] text-right cursor-pointer transition-all hover:-translate-y-0.5 hover:shadow-[0_18px_36px_-22px_rgba(30,38,92,0.45)]"
             >
               <img
                 src={resolveAssetPath(banner.image)}
@@ -910,12 +910,12 @@ export const HomeView: React.FC<HomeViewProps> = ({
               />
               <div
                 aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-t from-[#071426]/90 via-[#0B1F3A]/40 to-transparent"
+                className="absolute inset-0 bg-gradient-to-t from-[#141A42]/90 via-[#1E265C]/40 to-transparent"
               />
               <div className="absolute inset-x-0 bottom-0 p-5 space-y-1">
-                <p className="text-[11px] font-bold text-[#E2C275]">{banner.kicker}</p>
+                <p className="text-[11px] font-bold text-[#FDB913]">{banner.kicker}</p>
                 <h3 className="text-base sm:text-lg font-black text-white">{banner.title}</h3>
-                <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-white/90 group-hover:text-[#E2C275] pt-0.5 transition-colors">
+                <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-white/90 group-hover:text-[#FDB913] pt-0.5 transition-colors">
                   <span>{banner.cta}</span>
                   <ArrowLeft className="w-3 h-3" />
                 </span>
@@ -944,11 +944,11 @@ export const HomeView: React.FC<HomeViewProps> = ({
 
       {/* Editorial Single Wide Banner (1-up Luxury Gift Service Banner) */}
       <section aria-label="بنر هدیه و بسته‌بندی فاخر" className="max-w-7xl mx-auto px-4 md:px-6">
-        <div className="relative overflow-hidden rounded-[28px] bg-[#0B1F3A] border border-[#1B3B66] px-6 py-7 sm:px-10 sm:py-8 shadow-[0_22px_48px_-26px_rgba(11,31,58,0.6)]">
-          <OrnamentalMandala className="hidden lg:block absolute -top-20 -left-20 w-[260px] h-[260px] text-[#C9A14A]/18" />
+        <div className="relative overflow-hidden rounded-[28px] bg-[#1E265C] border border-[#303C82] px-6 py-7 sm:px-10 sm:py-8 shadow-[0_22px_48px_-26px_rgba(30,38,92,0.6)]">
+          <OrnamentalMandala className="hidden lg:block absolute -top-20 -left-20 w-[260px] h-[260px] text-[#FDB913]/18" />
           <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-6">
             <div className="space-y-2.5 text-center md:text-right max-w-xl">
-              <p className="text-[11px] font-bold text-[#E2C275] tracking-wide">
+              <p className="text-[11px] font-bold text-[#FDB913] tracking-wide">
                 تجربه هدیه‌ای به‌یادماندنی
               </p>
               <h3 className="text-xl sm:text-2xl font-black text-white leading-snug">
@@ -961,7 +961,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 <button
                   type="button"
                   onClick={() => onNavigate('shop', { category: 'sets' })}
-                  className="h-10 px-6 rounded-full bg-[#C9A14A] hover:bg-[#B88928] text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 transition-colors cursor-pointer"
+                  className="h-10 px-6 rounded-full bg-[#FDB913] hover:bg-[#E5A408] text-[#1E265C] text-xs sm:text-sm font-bold inline-flex items-center gap-2 transition-colors cursor-pointer"
                 >
                   <span>انتخاب ست و کارت هدیه</span>
                   <ArrowLeft className="w-4 h-4" />
@@ -969,7 +969,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
               </div>
             </div>
 
-            <div className="w-36 h-36 sm:w-44 sm:h-44 rounded-full border-2 border-[#C9A14A]/60 p-1.5 bg-[#112A4C] shrink-0 overflow-hidden shadow-lg">
+            <div className="w-36 h-36 sm:w-44 sm:h-44 rounded-full border-2 border-[#FDB913]/60 p-1.5 bg-[#263070] shrink-0 overflow-hidden shadow-lg">
               <img
                 src={resolveAssetPath(IMG.ringTigerEye)}
                 alt="انگشتر سنگ چشم ببر با بسته‌بندی هدیه شوکا"
@@ -988,17 +988,17 @@ export const HomeView: React.FC<HomeViewProps> = ({
             <div
               key={item.title}
               className={`flex flex-col items-center text-center px-4 py-2 ${
-                idx === 1 ? 'md:border-x md:border-[#E5E8EE]' : ''
+                idx === 1 ? 'md:border-x md:border-[#E8DEC9]' : ''
               }`}
             >
               <span className="mb-4 relative flex items-center justify-center">
                 {item.icon}
                 <span
                   aria-hidden="true"
-                  className="absolute -bottom-1 -left-1 w-3.5 h-3.5 rounded-full bg-[#C9A14A]/35"
+                  className="absolute -bottom-1 -left-1 w-3.5 h-3.5 rounded-full bg-[#FDB913]/35"
                 />
               </span>
-              <h3 className="text-sm sm:text-base font-extrabold text-[#0B1F3A]">{item.title}</h3>
+              <h3 className="text-sm sm:text-base font-extrabold text-[#1E265C]">{item.title}</h3>
               <p className="text-xs text-slate-500 leading-7 mt-2 max-w-[270px]">{item.desc}</p>
             </div>
           ))}
@@ -1008,14 +1008,14 @@ export const HomeView: React.FC<HomeViewProps> = ({
       {/* 6. Deep Navy About Shoucka Section + Overlapping White 2-Stat Bar */}
       <section className="max-w-7xl mx-auto px-4 md:px-6 pt-4">
         <div className="relative">
-          <div className="rounded-[32px] bg-[#0B1F3A] border border-[#1B3B66] overflow-hidden shadow-[0_26px_54px_-28px_rgba(11,31,58,0.65)]">
+          <div className="rounded-[32px] bg-[#1E265C] border border-[#303C82] overflow-hidden shadow-[0_26px_54px_-28px_rgba(30,38,92,0.65)]">
             <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-8 p-7 sm:p-10 lg:p-12 pb-14 lg:pb-20">
               {/* Right Editorial Copy */}
               <div className="lg:col-span-8 space-y-3.5 text-right">
                 <h2 className="text-xl sm:text-2xl font-black text-white">
                   درباره گالری و فروشگاه شوکا
                 </h2>
-                <p dir="ltr" className="text-xs font-bold tracking-[0.24em] uppercase text-[#E2C275]">
+                <p dir="ltr" className="text-xs font-bold tracking-[0.24em] uppercase text-[#FDB913]">
                   Shoucka Jewelry
                 </p>
                 <p className="text-xs sm:text-sm text-white/80 leading-8 max-w-2xl">
@@ -1025,7 +1025,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                   <button
                     type="button"
                     onClick={() => onNavigate('contact')}
-                    className="h-10 px-6 rounded-full border border-[#E2C275]/65 text-[#E2C275] hover:bg-[#C9A14A] hover:border-[#C9A14A] hover:text-white text-xs font-bold inline-flex items-center gap-2 transition-colors cursor-pointer"
+                    className="h-10 px-6 rounded-full border border-[#FDB913]/65 text-[#FDB913] hover:bg-[#FDB913] hover:border-[#FDB913] hover:text-[#1E265C] text-xs font-bold inline-flex items-center gap-2 transition-colors cursor-pointer"
                   >
                     <ShieldCheck className="w-4 h-4" />
                     <span>تماس با ما</span>
@@ -1035,7 +1035,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
 
               {/* Left Protruding Pill-Shaped Showcase Image */}
               <div className="lg:col-span-4 flex justify-center lg:justify-end">
-                <div className="w-[240px] h-[240px] sm:w-[270px] sm:h-[270px] rounded-full bg-[#112A4C] p-2.5 border border-[#C9A14A]/50 shadow-xl">
+                <div className="w-[240px] h-[240px] sm:w-[270px] sm:h-[270px] rounded-full bg-[#263070] p-2.5 border border-[#FDB913]/50 shadow-xl">
                   <img
                     src={resolveAssetPath(IMG.setMoonlight)}
                     alt="ست فاخر جواهرات شوکا"
@@ -1049,16 +1049,16 @@ export const HomeView: React.FC<HomeViewProps> = ({
 
           {/* Floating White 2-Column Proof Stat Bar */}
           <div className="relative z-10 max-w-3xl mx-auto -mt-8 lg:-mt-10 px-3 sm:px-0">
-            <div className="rounded-2xl bg-white border border-[#E5E8EE] shadow-[0_18px_40px_-20px_rgba(11,31,58,0.22)] grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x sm:divide-x-reverse divide-[#E5E8EE] p-5 sm:p-6 gap-5 sm:gap-0">
+            <div className="rounded-2xl bg-white border border-[#E8DEC9] shadow-[0_18px_40px_-20px_rgba(30,38,92,0.22)] grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x sm:divide-x-reverse divide-[#E8DEC9] p-5 sm:p-6 gap-5 sm:gap-0">
               <div className="flex items-center gap-4 sm:pl-6">
-                <span className="w-16 h-16 rounded-full bg-[#F4F6FA] border border-[#E9D9AA] flex flex-col items-center justify-center shrink-0">
-                  <span className="text-lg font-black text-[#0B1F3A] tabular-nums leading-none">
+                <span className="w-16 h-16 rounded-full bg-[#FFF9E9] border border-[#D7BA98] flex flex-col items-center justify-center shrink-0">
+                  <span className="text-lg font-black text-[#1E265C] tabular-nums leading-none">
                     {toPersianDigits(10)}+
                   </span>
-                  <span className="text-[9px] font-bold text-[#8F6714] mt-1">سال سابقه</span>
+                  <span className="text-[9px] font-bold text-[#9A6A00] mt-1">سال سابقه</span>
                 </span>
                 <div>
-                  <p className="text-sm font-extrabold text-[#0B1F3A]">تجربه تخصصی سنگ‌های طبیعی</p>
+                  <p className="text-sm font-extrabold text-[#1E265C]">تجربه تخصصی سنگ‌های طبیعی</p>
                   <p className="text-xs text-slate-500 mt-1 leading-6">
                     تولید و عرضه مستقیم با نظارت کارگاه تخصصی {STORE_INFO.companyName}.
                   </p>
@@ -1066,14 +1066,14 @@ export const HomeView: React.FC<HomeViewProps> = ({
               </div>
 
               <div className="flex items-center gap-4 pt-5 sm:pt-0 sm:pr-6">
-                <span className="w-16 h-16 rounded-full bg-[#F4F6FA] border border-[#E9D9AA] flex flex-col items-center justify-center shrink-0">
-                  <span className="text-lg font-black text-[#0B1F3A] tabular-nums leading-none">
+                <span className="w-16 h-16 rounded-full bg-[#FFF9E9] border border-[#D7BA98] flex flex-col items-center justify-center shrink-0">
+                  <span className="text-lg font-black text-[#1E265C] tabular-nums leading-none">
                     {toPersianDigits(98)}٪+
                   </span>
-                  <span className="text-[9px] font-bold text-[#8F6714] mt-1">رضایت خرید</span>
+                  <span className="text-[9px] font-bold text-[#9A6A00] mt-1">رضایت خرید</span>
                 </span>
                 <div>
-                  <p className="text-sm font-extrabold text-[#0B1F3A]">اعتماد مشتریان سراسر کشور</p>
+                  <p className="text-sm font-extrabold text-[#1E265C]">اعتماد مشتریان سراسر کشور</p>
                   <p className="text-xs text-slate-500 mt-1 leading-6">
                     بسته‌بندی هدیه ایمن، ضمانت اصالت و پاسخگویی شفاف پیش و پس از خرید.
                   </p>
@@ -1086,18 +1086,18 @@ export const HomeView: React.FC<HomeViewProps> = ({
 
       {/* 7. Asymmetric Editorial Magazine Section (مطالب وبلاگ) */}
       <section className="max-w-7xl mx-auto px-4 md:px-6 pt-2">
-        <div className="flex items-center justify-between gap-4 mb-6 pb-3 border-b border-[#E5E8EE]">
+        <div className="flex items-center justify-between gap-4 mb-6 pb-3 border-b border-[#E8DEC9]">
           <div className="flex items-center gap-2.5">
-            <span className="w-8 h-8 rounded-full bg-[#F4F6FA] border border-[#E9D9AA] text-[#8F6714] flex items-center justify-center shrink-0">
+            <span className="w-8 h-8 rounded-full bg-[#FFF9E9] border border-[#D7BA98] text-[#9A6A00] flex items-center justify-center shrink-0">
               <BookOpen className="w-4 h-4" strokeWidth={1.9} />
             </span>
-            <h2 className="text-lg sm:text-xl font-black text-[#0B1F3A]">مجله و مطالب وبلاگ</h2>
+            <h2 className="text-lg sm:text-xl font-black text-[#1E265C]">مجله و مطالب وبلاگ</h2>
           </div>
 
           <button
             type="button"
             onClick={() => onNavigate('articles')}
-            className="text-xs font-bold text-[#8F6714] hover:text-[#0B1F3A] inline-flex items-center gap-1 transition-colors cursor-pointer whitespace-nowrap"
+            className="text-xs font-bold text-[#9A6A00] hover:text-[#1E265C] inline-flex items-center gap-1 transition-colors cursor-pointer whitespace-nowrap"
           >
             <span>مشاهده همه</span>
             <ChevronLeft className="w-4 h-4" />
@@ -1109,19 +1109,19 @@ export const HomeView: React.FC<HomeViewProps> = ({
           {featuredArticle && (() => {
             const { day, month } = splitArticleDate(featuredArticle.date);
             return (
-              <article className="lg:col-span-7 group bg-white rounded-[28px] border border-[#E5E8EE] hover:border-[#C9A14A] overflow-hidden flex flex-col transition-all duration-200 hover:shadow-[0_18px_40px_-24px_rgba(11,31,58,0.28)]">
+              <article className="lg:col-span-7 group bg-white rounded-[28px] border border-[#E8DEC9] hover:border-[#FDB913] overflow-hidden flex flex-col transition-all duration-200 hover:shadow-[0_18px_40px_-24px_rgba(30,38,92,0.28)]">
                 <button
                   type="button"
                   onClick={() => onNavigate('article', { articleId: featuredArticle.id })}
                   className="w-full h-full flex flex-col text-right cursor-pointer"
                 >
-                  <div className="relative aspect-[16/8.6] w-full overflow-hidden bg-[#F7F8FA]">
+                  <div className="relative aspect-[16/8.6] w-full overflow-hidden bg-[#FFF9E9]">
                     <ArticleVisual
                       article={featuredArticle}
                       className="group-hover:scale-[1.03] transition-transform duration-500"
                     />
-                    <div className="absolute top-4 right-4 px-3 py-1.5 rounded-xl bg-[#0B1F3A]/92 text-center leading-none border border-[#C9A14A]/45">
-                      <span className="text-xs font-black text-[#E2C275] tabular-nums">{day}</span>
+                    <div className="absolute top-4 right-4 px-3 py-1.5 rounded-xl bg-[#1E265C]/92 text-center leading-none border border-[#FDB913]/45">
+                      <span className="text-xs font-black text-[#FDB913] tabular-nums">{day}</span>
                       <span className="text-[10px] font-medium text-white/90 mr-1">{month}</span>
                     </div>
                   </div>
@@ -1129,12 +1129,12 @@ export const HomeView: React.FC<HomeViewProps> = ({
                   <div className="flex-1 p-5 sm:p-6 flex flex-col justify-between gap-4">
                     <div className="space-y-2.5">
                       <div className="flex items-center gap-2 text-[11px] font-semibold">
-                        <span className="text-[#8F6714]">{featuredArticle.category}</span>
-                        <span className="text-[#C9A14A]" aria-hidden="true">·</span>
+                        <span className="text-[#9A6A00]">{featuredArticle.category}</span>
+                        <span className="text-[#FDB913]" aria-hidden="true">·</span>
                         <span className="text-slate-500">{featuredArticle.readTime}</span>
                       </div>
 
-                      <h3 className="text-lg sm:text-xl font-black text-[#0B1F3A] group-hover:text-[#8F6714] transition-colors leading-snug">
+                      <h3 className="text-lg sm:text-xl font-black text-[#1E265C] group-hover:text-[#9A6A00] transition-colors leading-snug">
                         {featuredArticle.title}
                       </h3>
 
@@ -1143,9 +1143,9 @@ export const HomeView: React.FC<HomeViewProps> = ({
                       </p>
                     </div>
 
-                    <div className="flex items-center justify-between pt-3 border-t border-[#E5E8EE]">
+                    <div className="flex items-center justify-between pt-3 border-t border-[#E8DEC9]">
                       <span className="text-[11px] text-slate-500">{featuredArticle.author}</span>
-                      <span className="text-xs font-bold text-[#0B1F3A] group-hover:text-[#8F6714] inline-flex items-center gap-1 transition-colors">
+                      <span className="text-xs font-bold text-[#1E265C] group-hover:text-[#9A6A00] inline-flex items-center gap-1 transition-colors">
                         <span>مطالعه مقاله</span>
                         <ArrowLeft className="w-3.5 h-3.5" />
                       </span>
@@ -1163,14 +1163,14 @@ export const HomeView: React.FC<HomeViewProps> = ({
               return (
                 <article
                   key={article.id}
-                  className="group flex-1 bg-white rounded-2xl border border-[#E5E8EE] hover:border-[#C9A14A] p-3.5 transition-all duration-200 hover:shadow-[0_14px_28px_-20px_rgba(11,31,58,0.25)] flex"
+                  className="group flex-1 bg-white rounded-2xl border border-[#E8DEC9] hover:border-[#FDB913] p-3.5 transition-all duration-200 hover:shadow-[0_14px_28px_-20px_rgba(30,38,92,0.25)] flex"
                 >
                   <button
                     type="button"
                     onClick={() => onNavigate('article', { articleId: article.id })}
                     className="w-full h-full flex items-stretch gap-4 text-right cursor-pointer"
                   >
-                    <div className="relative w-28 sm:w-36 min-h-[120px] rounded-xl overflow-hidden bg-[#F7F8FA] shrink-0">
+                    <div className="relative w-28 sm:w-36 min-h-[120px] rounded-xl overflow-hidden bg-[#FFF9E9] shrink-0">
                       <ArticleVisual
                         article={article}
                         className="group-hover:scale-105 transition-transform duration-500"
@@ -1180,14 +1180,14 @@ export const HomeView: React.FC<HomeViewProps> = ({
                     <div className="flex-1 min-w-0 flex flex-col justify-between py-0.5 gap-2">
                       <div className="space-y-1.5">
                         <div className="flex items-center gap-2 text-[10px] font-semibold">
-                          <span className="text-[#8F6714]">{article.category}</span>
+                          <span className="text-[#9A6A00]">{article.category}</span>
                           <span className="text-slate-300" aria-hidden="true">|</span>
                           <span className="text-slate-500 tabular-nums">
                             {day} {month}
                           </span>
                         </div>
 
-                        <h3 className="text-xs sm:text-sm font-extrabold text-[#0B1F3A] group-hover:text-[#8F6714] transition-colors leading-snug line-clamp-2">
+                        <h3 className="text-xs sm:text-sm font-extrabold text-[#1E265C] group-hover:text-[#9A6A00] transition-colors leading-snug line-clamp-2">
                           {article.title}
                         </h3>
 
@@ -1209,7 +1209,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
             <button
               type="button"
               onClick={() => onNavigate('articles')}
-              className="group rounded-2xl bg-[#0B1F3A] border border-[#1B3B66] hover:border-[#C9A14A] px-5 py-5 flex items-center justify-between gap-4 text-right cursor-pointer transition-colors shrink-0"
+              className="group rounded-2xl bg-[#1E265C] border border-[#303C82] hover:border-[#FDB913] px-5 py-5 flex items-center justify-between gap-4 text-right cursor-pointer transition-colors shrink-0"
             >
               <div className="space-y-1">
                 <p className="text-xs sm:text-sm font-black text-white">
@@ -1219,7 +1219,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                   آشنایی با خاستگاه، تشخیص اصالت و مراقبت از گوهرها
                 </p>
               </div>
-              <span className="w-10 h-10 rounded-full bg-[#C9A14A] group-hover:bg-[#E2C275] text-[#0B1F3A] flex items-center justify-center shrink-0 transition-colors">
+              <span className="w-10 h-10 rounded-full bg-[#FDB913] group-hover:bg-[#FDB913] text-[#1E265C] flex items-center justify-center shrink-0 transition-colors">
                 <ArrowLeft className="w-4 h-4" />
               </span>
             </button>
@@ -1229,9 +1229,9 @@ export const HomeView: React.FC<HomeViewProps> = ({
 
       {/* 8. Deep Navy Instagram Banner */}
       <section className="max-w-7xl mx-auto px-4 md:px-6">
-        <div className="rounded-3xl bg-[#0B1F3A] border border-[#1B3B66] px-6 py-7 sm:px-10 sm:py-8 flex flex-col sm:flex-row items-center justify-between gap-5 shadow-[0_20px_44px_-24px_rgba(11,31,58,0.55)]">
+        <div className="rounded-3xl bg-[#1E265C] border border-[#303C82] px-6 py-7 sm:px-10 sm:py-8 flex flex-col sm:flex-row items-center justify-between gap-5 shadow-[0_20px_44px_-24px_rgba(30,38,92,0.55)]">
           <div className="flex flex-col sm:flex-row items-center text-center sm:text-right gap-4">
-            <span className="w-14 h-14 rounded-2xl bg-white text-[#0B1F3A] flex items-center justify-center shrink-0 shadow-sm">
+            <span className="w-14 h-14 rounded-2xl bg-white text-[#1E265C] flex items-center justify-center shrink-0 shadow-sm">
               <Instagram className="w-7 h-7" strokeWidth={1.8} />
             </span>
             <div>
@@ -1240,7 +1240,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
               </h2>
               <p className="text-xs sm:text-sm text-white/75 mt-1">
                 ما هر روز از جدیدترین سنگ‌های طبیعی و ایده‌های ست‌کردن رونمایی می‌کنیم ·{' '}
-                <span dir="ltr" className="text-[#E2C275] font-semibold">
+                <span dir="ltr" className="text-[#FDB913] font-semibold">
                   {STORE_INFO.instagramHandle}
                 </span>
               </p>
@@ -1251,7 +1251,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
             href={STORE_INFO.instagramUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="h-11 px-7 rounded-full bg-[#C9A14A] hover:bg-[#B88928] text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0"
+            className="h-11 px-7 rounded-full bg-[#FDB913] hover:bg-[#E5A408] text-[#1E265C] text-xs sm:text-sm font-bold inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0"
           >
             <span>ما را دنبال کنید</span>
             <Instagram className="w-4 h-4" />

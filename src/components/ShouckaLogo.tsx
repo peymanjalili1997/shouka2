@@ -1,4 +1,4 @@
-import React, { useId } from 'react';
+import React from 'react';
 
 interface ShouckaLogoProps {
   compact?: boolean;
@@ -7,54 +7,91 @@ interface ShouckaLogoProps {
   className?: string;
 }
 
+/**
+ * Official Shoucka shield-and-leaf geometric emblem rendered in the brand palette:
+ * - Royal Navy: #1E265C
+ * - Gold / Mustard: #FDB913
+ * - Soft Ivory: #FFF9E9
+ */
+const ShouckaShieldEmblem: React.FC<{
+  strokeColor: string;
+  fillColor?: string;
+  className?: string;
+}> = ({ strokeColor, fillColor = 'none', className = 'w-9 h-10' }) => (
+  <svg
+    viewBox="0 0 48 52"
+    fill="none"
+    aria-hidden="true"
+    className={`shrink-0 ${className}`}
+  >
+    {/* Flat-top rounded U-bottom shield */}
+    <path
+      d="M7 6H41V27C41 37.8 33.4 45.2 24 46.5C14.6 45.2 7 37.8 7 27V6Z"
+      stroke={strokeColor}
+      strokeWidth="3.2"
+      strokeLinejoin="miter"
+      fill={fillColor}
+    />
+    {/* Iconic asymmetric diagonal leaf-rib curving from top-left down-right */}
+    <path
+      d="M15 6L27.5 34.5L32.8 44"
+      stroke={strokeColor}
+      strokeWidth="2.9"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+    {/* Upper-right sweeping leaf blade */}
+    <path
+      d="M15 6C24 14 29 22 30.8 32.5L40.5 30.2"
+      stroke={strokeColor}
+      strokeWidth="2.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+    {/* Left lower diagonal botanical cut */}
+    <path
+      d="M7.5 22.5L25.5 29"
+      stroke={strokeColor}
+      strokeWidth="2.5"
+      strokeLinecap="round"
+    />
+    {/* Inner crisp secondary leaf branch */}
+    <path
+      d="M21.5 31.5L13 38.5"
+      stroke={strokeColor}
+      strokeWidth="2.4"
+      strokeLinecap="round"
+    />
+  </svg>
+);
+
 export const ShouckaLogo: React.FC<ShouckaLogoProps> = ({
   compact = false,
   centered = false,
   inverted = false,
   className = '',
 }) => {
-  const rawId = useId();
-  const gradientId = `shoucka-gold-${rawId.replace(/[^a-zA-Z0-9_-]/g, '')}`;
-  const strokeUrl = `url(#${gradientId})`;
-
-  const textPrimary = inverted ? 'text-white' : 'text-[#0B1F3A]';
-  const textSub = inverted ? 'text-[#E2C275]' : 'text-[#966D19]';
-  const shieldFill = inverted ? '#102A4C' : '#FDFBF5';
+  const textPrimary = inverted ? 'text-[#FBFFFF]' : 'text-[#1E265C]';
+  const textSub = inverted ? 'text-[#FDB913]' : 'text-[#9A6A00]';
+  // On inverted (royal navy #1E265C) surfaces, shield shines in vibrant brand mustard #FDB913
+  // On light surfaces (#FBFFFF / #FFF9E9), shield renders in royal navy #1E265C (matching the brand board)
+  const shieldStroke = inverted ? '#FDB913' : '#1E265C';
+  const shieldFill = inverted ? '#263070' : '#FFF9E9';
 
   if (centered) {
     return (
       <span className={`inline-flex flex-col items-center justify-center select-none leading-none ${className}`}>
-        <svg
-          viewBox="0 0 44 48"
-          fill="none"
-          aria-hidden="true"
-          className="w-9 h-10 mb-1 shrink-0"
-        >
-          <defs>
-            <linearGradient id={gradientId} x1="4" y1="2" x2="40" y2="46" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#E6C87A" />
-              <stop offset="55%" stopColor="#C49A3A" />
-              <stop offset="100%" stopColor="#8F6714" />
-            </linearGradient>
-          </defs>
-          <path
-            d="M6 6H38V23C38 33.8 30.8 41.2 22 44.5C13.2 41.2 6 33.8 6 23V6Z"
-            stroke={strokeUrl}
-            strokeWidth="2.3"
-            fill={shieldFill}
-          />
-          <path d="M22 10V40" stroke={strokeUrl} strokeWidth="2.1" strokeLinecap="round" />
-          <path d="M22 25C16.5 22.8 12.2 18.8 10 13.5" stroke={strokeUrl} strokeWidth="2" strokeLinecap="round" />
-          <path d="M22 19.5C27.2 17.5 31 14 33.5 9.5" stroke={strokeUrl} strokeWidth="2" strokeLinecap="round" />
-          <path d="M22 33C16.8 31 12.8 27.6 10.6 22.8" stroke={strokeUrl} strokeWidth="2" strokeLinecap="round" />
-          <path d="M22 28.5C27.5 26.8 31.8 23.2 34.4 18.5" stroke={strokeUrl} strokeWidth="2" strokeLinecap="round" />
-        </svg>
+        <ShouckaShieldEmblem
+          strokeColor={shieldStroke}
+          fillColor={shieldFill}
+          className="w-9 h-10 mb-1"
+        />
         <span className={`text-[17px] font-black tracking-tight ${textPrimary}`}>
           گالری شوکا
         </span>
         <span
           dir="ltr"
-          className={`text-[8px] font-bold tracking-[0.15em] uppercase mt-1 ${textSub}`}
+          className={`font-['Plus_Jakarta_Sans','IRANYekan',sans-serif] text-[8.5px] font-bold tracking-[0.14em] uppercase mt-1 ${textSub}`}
         >
           Shoucka Jewelry
         </span>
@@ -64,31 +101,11 @@ export const ShouckaLogo: React.FC<ShouckaLogoProps> = ({
 
   return (
     <span className={`inline-flex items-center gap-2.5 select-none ${className}`}>
-      <svg
-        viewBox="0 0 44 48"
-        fill="none"
-        aria-hidden="true"
-        className={compact ? 'w-8 h-9 shrink-0' : 'w-9 h-10 sm:w-10 sm:h-11 shrink-0'}
-      >
-        <defs>
-          <linearGradient id={gradientId} x1="4" y1="2" x2="40" y2="46" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#E6C87A" />
-            <stop offset="55%" stopColor="#C49A3A" />
-            <stop offset="100%" stopColor="#8F6714" />
-          </linearGradient>
-        </defs>
-        <path
-          d="M6 6H38V23C38 33.8 30.8 41.2 22 44.5C13.2 41.2 6 33.8 6 23V6Z"
-          stroke={strokeUrl}
-          strokeWidth="2.4"
-          fill={shieldFill}
-        />
-        <path d="M22 10V40" stroke={strokeUrl} strokeWidth="2.2" strokeLinecap="round" />
-        <path d="M22 25C16.5 22.8 12.2 18.8 10 13.5" stroke={strokeUrl} strokeWidth="2.1" strokeLinecap="round" />
-        <path d="M22 19.5C27.2 17.5 31 14 33.5 9.5" stroke={strokeUrl} strokeWidth="2.1" strokeLinecap="round" />
-        <path d="M22 33C16.8 31 12.8 27.6 10.6 22.8" stroke={strokeUrl} strokeWidth="2.1" strokeLinecap="round" />
-        <path d="M22 28.5C27.5 26.8 31.8 23.2 34.4 18.5" stroke={strokeUrl} strokeWidth="2.1" strokeLinecap="round" />
-      </svg>
+      <ShouckaShieldEmblem
+        strokeColor={shieldStroke}
+        fillColor={shieldFill}
+        className={compact ? 'w-8 h-9' : 'w-9 h-10 sm:w-10 sm:h-11'}
+      />
       <span className="flex flex-col leading-none text-right">
         <span
           className={
@@ -103,8 +120,8 @@ export const ShouckaLogo: React.FC<ShouckaLogoProps> = ({
           dir="ltr"
           className={
             compact
-              ? `text-[9px] font-bold tracking-[0.22em] mt-0.5 uppercase ${textSub}`
-              : `text-[10px] font-bold tracking-[0.24em] mt-1 uppercase ${textSub}`
+              ? `font-['Plus_Jakarta_Sans','IRANYekan',sans-serif] text-[9.5px] font-bold tracking-[0.14em] mt-0.5 ${textSub}`
+              : `font-['Plus_Jakarta_Sans','IRANYekan',sans-serif] text-[10.5px] font-bold tracking-[0.16em] mt-1 ${textSub}`
           }
         >
           Shoucka
